@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mein stiller Planer</title>
+<meta name="claude:search" content="Persönlicher Dark-Mood-Planner auf Deutsch mit Gebets-, Koran- und Dua-Tracker, Wochenplaner, Lese-Tracker und Stimmungs-Check-in. Daten bleiben lokal im Browser, mit JSON-Export und -Import. Ruhiges Design in Dunkel mit Babypink, Gold und Beige, ähnlich einem Journal oder Habit-Tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16131a;--bg2:#1d1922;--card:#221d28;--line:#352e3c;--txt:#eadfce;--mut:#9c93a3;--pink:#f2bfcd;--gold:#d6aa63;--beige:#e8dcc8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 15px/1.55 'DM Sans',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(600px 420px at 92% 0%,rgba(242,191,205,.11),transparent 70%),radial-gradient(720px 520px at 0% 100%,rgba(214,170,99,.10),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='rgb(214,170,99)' stroke-width='1.2' opacity='.4'%3E%3Cpath d='M1060 70A60 60 0 1 0 1100 170A48 48 0 1 1 1060 70Z'/%3E%3Cpath d='M760 800Q980 540 1200 620' stroke-dasharray='3 7'/%3E%3Cg transform='translate(130 690)'%3E%3Ccircle r='12'/%3E%3Ccircle r='58' stroke-dasharray='2 6'/%3E%3Cg%3E%3Cellipse cy='-32' rx='9' ry='22'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(45)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(90)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(135)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(180)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(225)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(270)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(315)'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(1090 120) scale(.0)'/%3E%3C/g%3E%3Cg fill='rgb(242,191,205)' opacity='.45'%3E%3Cpath transform='translate(900 210)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(1150 330) scale(.7)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(330 120) scale(.8)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(520 610) scale(1.1)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(60 300) scale(.6)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Ccircle cx='980' cy='90' r='2'/%3E%3Ccircle cx='700' cy='60' r='1.6'/%3E%3Ccircle cx='220' cy='420' r='2'/%3E%3Ccircle cx='1040' cy='560' r='2'/%3E%3Ccircle cx='420' cy='740' r='1.6'/%3E%3Ccircle cx='600' cy='300' r='1.4'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;letter-spacing:.01em}
+h1{font-size:2.3rem;line-height:1.1}h2{font-size:1.5rem}h3{font-size:1.15rem}
+.app{display:flex;min-height:100vh;position:relative;z-index:1}
+nav{width:200px;padding:28px 16px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+nav .logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;color:var(--pink);padding:0 12px 18px}
+nav button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;color:var(--mut);display:flex;gap:10px;align-items:center}
+nav button:hover{color:var(--txt)}
+nav button.on{background:var(--bg2);color:var(--gold);box-shadow:inset 2px 0 0 var(--gold)}
+nav button:focus-visible,.btn:focus-visible,.chip:focus-visible,.chk:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+main{flex:1;max-width:920px;padding:36px 32px 80px;margin:0 auto;width:100%}
+.sub{color:var(--mut);margin:6px 0 28px}
+.card{background:rgba(34,29,40,.88);backdrop-filter:blur(3px);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.25);margin-bottom:18px}
+.card h3{margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3 small{font:400 .8rem 'DM Sans',sans-serif;color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.chk{all:unset;cursor:pointer;text-align:center;padding:14px 4px;border:1px solid var(--line);border-radius:12px;color:var(--mut);transition:.2s}
+.chk b{display:block;font-weight:500;color:var(--txt)}
+.chk.on{background:rgba(242,191,205,.12);border-color:var(--pink);color:var(--pink)}
+.chk.on b{color:var(--pink)}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.box{all:unset;cursor:pointer;width:20px;height:20px;border:1.5px solid var(--mut);border-radius:6px;flex:none;display:grid;place-items:center;font-size:12px;color:var(--bg)}
+.box.on{background:var(--gold);border-color:var(--gold)}
+.box:focus-visible{outline:2px solid var(--pink)}
+.item .t{flex:1}.item .t.done{text-decoration:line-through;color:var(--mut)}
+.x{all:unset;cursor:pointer;color:var(--mut);padding:2px 6px;border-radius:6px}.x:hover{color:var(--pink)}
+.star{all:unset;cursor:pointer;color:var(--line);font-size:16px}.star.on{color:var(--gold)}
+input,textarea,select{width:100%;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
+::placeholder{color:#6f6678}
+label{display:block;color:var(--mut);font-size:.85rem;margin:12px 0 5px}
+.btn{all:unset;cursor:pointer;padding:9px 16px;border-radius:10px;border:1px solid var(--gold);color:var(--gold);transition:.2s;white-space:nowrap}
+.btn:hover{background:var(--gold);color:var(--bg)}
+.btn.soft{border-color:var(--line);color:var(--mut)}.btn.soft:hover{background:var(--line);color:var(--txt)}
+.btn.danger:hover{background:var(--pink);border-color:var(--pink)}
+.chip{all:unset;cursor:pointer;padding:8px 16px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.chip.on{border-color:var(--pink);color:var(--pink);background:rgba(242,191,205,.1)}
+.bar{height:6px;background:var(--bg2);border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:9px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.week{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.week .card{margin:0}.week .today{border-color:var(--gold)}
+.add{display:flex;gap:8px;margin-top:10px}
+.dots{display:flex;gap:8px}.dots span{flex:1;text-align:center;font-size:.75rem;color:var(--mut)}
+.dots em{display:block;height:34px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);font-style:normal;line-height:32px;color:var(--pink);font-size:.7rem}
+.muted{color:var(--mut);font-size:.9rem}
+.status{font-size:.8rem;color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--beige);color:var(--bg);padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none}
+#toast.on{opacity:1}
+@media(max-width:800px){
+.app{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-right:0;border-top:1px solid var(--line);z-index:5;gap:0}
+nav .logo{display:none}
+nav button{flex-direction:column;gap:0;font-size:.72rem;padding:6px 8px}
+nav button.on{box-shadow:none;background:none}
+main{padding:24px 16px 110px}
+h1{font-size:1.9rem}
+.prayers{grid-template-columns:repeat(5,1fr);gap:5px}.chk{padding:12px 2px;font-size:.78rem}
+.two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<div id="toast"></div>
+<script>
+const K='dark-mood-planner-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const T=dk(new Date());
+const PR=[['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']];
+const WD=[['mon','Montag'],['tue','Dienstag'],['wed','Mittwoch'],['thu','Donnerstag'],['fri','Freitag'],['sat','Samstag'],['sun','Sonntag']];
+const MOODS=['ruhig','dankbar','fokussiert','müde','gestresst'];
+const ST=['Lese ich gerade','Gelesen','Merkliste'];
+const TABS=[['deen','☾','Deen'],['woche','▤','Woche'],['buecher','❦','Bücher'],['checkin','☼','Check-in'],['fitness','♡','Fitness'],['daten','⇅','Daten']];
+let tab='deen',filter='Alle';
+
+const emptyDay=()=>({prayers:{},sunnah:'',quran:{where:'',pages:'',note:''},duas:{},myDua:'',mood:'',energy:0,reflection:''});
+function seed(){
+  const todayIdx=(new Date().getDay()+6)%7;
+  const w={};WD.forEach(([k])=>w[k]=[]);
+  w.mon=[{t:'Wochenziele festlegen',done:true,star:true},{t:'Einkauf planen',done:false,star:false}];
+  w.tue=[{t:'Kapitel 3 lesen',done:false,star:true}];
+  w.wed=[{t:'Familie anrufen',done:false,star:true},{t:'Spaziergang',done:false,star:false}];
+  w.fri=[{t:'Wohnung aufräumen',done:false,star:false}];
+  w.sun=[{t:'Woche reflektieren',done:false,star:true}];
+  const d=emptyDay();d.prayers={fajr:true,dhuhr:true};d.quran={where:'Sure Al-Mulk',pages:'2',note:'Beispiel: Ein Vers, der mich heute begleitet.'};d.duas={morgen:true};
+  const days={};days[T]=d;
+  return{days,duaList:[{id:'morgen',t:'Morgen-Dua'},{id:'kursi',t:'Ayat al-Kursi nach dem Gebet'},{id:'essen',t:'Dua vor dem Essen'},{id:'schlaf',t:'Dua vor dem Schlafen'}],
+    week:w,fit:[{d:T,t:'Spaziergang',min:30,int:'leicht',note:'Beispiel: Frische Luft nach dem Asr.'}],books:[
+    {t:'Beispielbuch: Stille Tage',a:'A. Autorin',page:84,total:240,status:'Lese ich gerade',note:'Kleine Rituale wirken stärker als große Vorsätze.'},
+    {t:'Beispielbuch: Der Garten',a:'B. Autor',page:310,total:310,status:'Gelesen',note:'Sehr tröstlich.'},
+    {t:'Beispielbuch: Wege',a:'C. Autorin',page:0,total:180,status:'Merkliste',note:''}]};
+}
+function load(){try{const r=localStorage.getItem(K);if(r){const o=JSON.parse(r);if(o&&o.week&&o.books)return o}}catch(e){}return seed()}
+let S=load();
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const day=()=>S.days[T]||(S.days[T]=emptyDay());
+function walk(path,create){const p=path.split('.');let o=S,s=0;if(p[0]==='day'){o=day();s=1}for(let i=s;i<p.length-1;i++){if(o[p[i]]==null){if(!create)return[null];o[p[i]]={}}o=o[p[i]]}return[o,p[p.length-1]]}
+const get=p=>{const[o,k]=walk(p);return o?o[k]:undefined};
+const set=(p,v)=>{const[o,k]=walk(p,true);if(o){o[k]=v;save()}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+
+const prog=(a,b)=>b>0?Math.min(100,Math.round(a/b*100)):0;
+const box=(path,on)=>`<button class="box ${on?'on':''}" data-act="tog" data-p="${path}" aria-pressed="${!!on}">${on?'✓':''}</button>`;
+const hello=()=>{const h=new Date().getHours();return h<5?'Gute Nacht':h<11?'Guten Morgen':h<18?'Guten Tag':h<22?'Guten Abend':'Gute Nacht'};
+const dateStr=()=>new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+const timeStr=()=>new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+setInterval(()=>{document.querySelectorAll('.clock').forEach(e=>e.textContent=timeStr());document.querySelectorAll('.greet').forEach(e=>e.textContent=hello()+(S.name?', '+S.name:''))},15000);
+
+const views={
+deen(){const d=day(),n=PR.filter(([k])=>d.prayers[k]).length;
+ const duas=S.duaList.map(u=>`<div class="item">${box('day.duas.'+u.id,d.duas[u.id])}<span class="t ${d.duas[u.id]?'done':''}">${esc(u.t)}</span><button class="x" data-act="rmdua" data-id="${u.id}" aria-label="Dua entfernen">×</button></div>`).join('')||'<p class="muted">Noch keine Duas. Füge unten eine hinzu.</p>';
+ return`<h1 class="greet">${hello()}${S.name?', '+esc(S.name):''}</h1><p class="sub">${dateStr()}, <span class="clock">${timeStr()}</span> Uhr</p>${S.name?'':`<div class="card"><label for="nm" style="margin-top:0">Wie darf ich dich nennen?</label><div class="add"><input id="nm" placeholder="Dein Name" data-enter="setname"><button class="btn" data-act="setname">Speichern</button></div></div>`}
+ <div class="card"><h3>Gebete <small>${n} von 5 heute</small></h3>
+ <div class="prayers">${PR.map(([k,l])=>`<button class="chk ${d.prayers[k]?'on':''}" data-act="tog" data-p="day.prayers.${k}" aria-pressed="${!!d.prayers[k]}"><b>${l}</b>${d.prayers[k]?'verrichtet':'offen'}</button>`).join('')}</div>
+ <label for="sun">Sunnah / Nachholen</label><input id="sun" data-p="day.sunnah" value="${esc(d.sunnah)}" placeholder="z. B. Duha, Witr, Fajr nachgeholt"></div>
+ <div class="card"><h3>Koran</h3><div class="two"><div><label for="qw">Sure / Juz</label><input id="qw" data-p="day.quran.where" value="${esc(d.quran.where)}" placeholder="z. B. Juz 3"></div><div><label for="qp">Seiten / Verse</label><input id="qp" data-p="day.quran.pages" value="${esc(d.quran.pages)}" placeholder="z. B. 2 Seiten"></div></div>
+ <label for="qn">Reflexion</label><textarea id="qn" data-p="day.quran.note" placeholder="Was hat mich berührt?">${esc(d.quran.note)}</textarea></div>
+ <div class="card"><h3>Duas <small>${S.duaList.filter(u=>d.duas[u.id]).length} von ${S.duaList.length}</small></h3>${duas}
+ <div class="add"><input id="newdua" placeholder="Neue tägliche Dua" data-enter="adddua"><button class="btn" data-act="adddua">Hinzufügen</button></div>
+ <label for="md">Meine Duas und Anliegen</label><textarea id="md" data-p="day.myDua" placeholder="Was liegt mir heute am Herzen?">${esc(d.myDua)}</textarea></div>`},
+woche(){return`<h1>Woche</h1><p class="sub">Drei Dinge zählen pro Tag. Der Stern markiert deine Priorität.</p><div class="week">`+WD.map(([k,l],i)=>{
+ const a=S.week[k]||[];const done=a.filter(x=>x.done).length;const isT=i===(new Date().getDay()+6)%7;
+ return`<div class="card ${isT?'today':''}"><h3>${l}<small>${done}/${a.length} erledigt</small></h3>`+
+ (a.map((x,j)=>`<div class="item">${box(`week.${k}.${j}.done`,x.done)}<span class="t ${x.done?'done':''}">${esc(x.t)}</span><button class="star ${x.star?'on':''}" data-act="tog" data-p="week.${k}.${j}.star" aria-label="Priorität">★</button><button class="x" data-act="del" data-a="week.${k}" data-i="${j}" aria-label="Löschen">×</button></div>`).join('')||'<p class="muted">Noch frei.</p>')+
+ `<div class="add"><input data-newtask="${k}" placeholder="Aufgabe" data-enter="addtask" data-k="${k}"><button class="btn soft" data-act="addtask" data-k="${k}">+</button></div></div>`}).join('')+`</div>`},
+buecher(){const L=S.books.map((b,i)=>({b,i})).filter(o=>filter==='Alle'||o.b.status===filter);
+ const cards=L.map(({b,i})=>`<div class="card"><h3>${esc(b.t)}<button class="x" data-act="del" data-a="books" data-i="${i}" aria-label="Buch löschen">×</button></h3><div class="muted">${esc(b.a)}</div>
+ <div class="bar"><i style="width:${prog(b.page,b.total)}%"></i></div><div class="muted">${prog(b.page,b.total)} % gelesen</div>
+ <div class="two"><div><label for="p${i}">Aktuelle Seite</label><input id="p${i}" type="number" min="0" data-p="books.${i}.page" data-num data-live value="${b.page}"></div><div><label for="g${i}">Gesamtseiten</label><input id="g${i}" type="number" min="0" data-p="books.${i}.total" data-num data-live value="${b.total}"></div></div>
+ <label for="s${i}">Status</label><select id="s${i}" data-p="books.${i}.status" data-re>${ST.map(s=>`<option ${s===b.status?'selected':''}>${s}</option>`).join('')}</select>
+ <label for="n${i}">Erkenntnis</label><textarea id="n${i}" data-p="books.${i}.note" placeholder="Was nehme ich mit?">${esc(b.note)}</textarea></div>`).join('')||'<p class="muted">Hier ist noch nichts. Füge unten dein erstes Buch hinzu.</p>';
+ return`<h1>Bücher</h1><p class="sub">Was du liest und was bleibt.</p><div class="row" style="margin-bottom:18px">${['Alle',...ST].map(s=>`<button class="chip ${filter===s?'on':''}" data-act="filter" data-v="${s}">${s}</button>`).join('')}</div><div class="grid">${cards}</div>
+ <div class="card" style="margin-top:18px"><h3>Neues Buch</h3><div class="two"><input id="bt" placeholder="Titel"><input id="ba" placeholder="Autor/in"></div><div class="add"><input id="btot" type="number" min="1" placeholder="Gesamtseiten"><button class="btn" data-act="addbook">Buch speichern</button></div></div>`},
+checkin(){const d=day();
+ const hist=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i);const e=S.days[dk(x)];return`<span>${x.toLocaleDateString('de-DE',{weekday:'short'})}<em>${e&&e.mood?esc(e.mood.slice(0,4)):'·'}</em></span>`}).join('');
+ return`<h1>Check-in</h1><p class="sub">Eine Minute für dich, ${dateStr()}.</p>
+ <div class="card"><h3>Wie fühlst du dich?</h3><div class="row">${MOODS.map(m=>`<button class="chip ${d.mood===m?'on':''}" data-act="set" data-p="day.mood" data-v="${m}" aria-pressed="${d.mood===m}">${m}</button>`).join('')}</div>
+ <label>Energie</label><div class="row">${[1,2,3,4,5].map(n=>`<button class="chip ${d.energy===n?'on':''}" data-act="set" data-p="day.energy" data-v="${n}" data-num aria-pressed="${d.energy===n}">${n}</button>`).join('')}</div>
+ <label for="rf">Was war heute gut? Wofür bin ich dankbar?</label><textarea id="rf" data-p="day.reflection" placeholder="Ein paar Sätze reichen.">${esc(d.reflection)}</textarea></div>
+ <div class="card"><h3>Letzte 7 Tage</h3><div class="dots">${hist}</div></div>
+ <button class="btn soft danger" data-act="reset">Heute zurücksetzen</button>`},
+fitness(){const n=new Date();n.setDate(n.getDate()-((n.getDay()+6)%7));const mk=dk(n);
+ const base=['Spaziergang','Laufen','Yoga','Krafttraining','Radfahren','Schwimmen'];const cnt={};S.fit.forEach(f=>{const k=(f.t||'').trim().toLowerCase();if(!k)return;const c=cnt[k]||(cnt[k]={n:0,t:''});c.n++;c.t=f.t.trim()});
+ const quick=[...base,...Object.entries(cnt).filter(([k,v])=>v.n>=2&&!base.some(b=>b.toLowerCase()===k)).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([k,v])=>v.t)];
+ const wk=S.fit.filter(f=>f.d>=mk);const mins=wk.reduce((a,f)=>a+(+f.min||0),0);
+ const dots=[...Array(7)].map((_,i)=>{const x=new Date(n);x.setDate(n.getDate()+i);const k=dk(x);const m=S.fit.filter(f=>f.d===k).reduce((a,f)=>a+(+f.min||0),0);return`<span>${x.toLocaleDateString('de-DE',{weekday:'short'})}<em style='${m?'background:rgba(242,191,205,.12);border-color:var(--pink)':''}'>${m||'·'}</em></span>`}).join('');
+ const list=S.fit.map((f,i)=>({f,i})).sort((a,b)=>b.f.d.localeCompare(a.f.d)).slice(0,20).map(({f,i})=>`<div class='item'><span class='t'><b style='font-weight:500'>${esc(f.t)}</b> <span class='muted'>${f.min?f.min+' Min':''}${f.int?' · '+esc(f.int):''}</span>${f.note?`<br><span class='muted'>${esc(f.note)}</span>`:''}</span><span class='status'>${new Date(f.d+'T00:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})}</span><button class='x' data-act='del' data-a='fit' data-i='${i}' aria-label='Löschen'>×</button></div>`).join('')||`<p class='muted'>Noch keine Einheiten. Trage deine erste ein.</p>`;
+ return`<h1>Fitness</h1><p class='sub'>Diese Woche: ${wk.length} ${wk.length===1?'Einheit':'Einheiten'}, ${mins} Minuten.</p>
+ <div class='card'><h3>Minuten pro Tag <small>diese Woche</small></h3><div class='dots'>${dots}</div></div>
+ <div class='card'><h3>Einheit eintragen</h3><div class='row' style='margin-bottom:6px'>${quick.map(a=>`<button class='chip' data-act='qfit' data-v='${esc(a).replace(/'/g,'&#39;')}'>${esc(a)}</button>`).join('')}</div>
+ <label for='fa'>Was hast du gemacht?</label><input id='fa' placeholder='z. B. Pilates'>
+ <div class='two'><div><label for='fm'>Dauer in Minuten</label><input id='fm' type='number' min='0' placeholder='30'></div><div><label for='fi'>Intensität</label><select id='fi'><option>leicht</option><option selected>mittel</option><option>intensiv</option></select></div></div>
+ <div class='two'><div><label for='fd'>Datum</label><input id='fd' type='date' value='${T}'></div><div><label for='fn'>Notiz</label><input id='fn' placeholder='Wie hat es sich angefühlt?'></div></div>
+ <div class='row' style='margin-top:14px'><button class='btn' data-act='addfit'>Eintragen</button></div></div>
+ <div class='card'><h3>Letzte Einheiten</h3>${list}</div>`},
+daten(){return`<h1>Daten</h1><p class="sub">Alles bleibt in diesem Browser. Sichere es hier als JSON.</p>
+ <div class="card"><h3>Sicherung</h3><p class="muted">Kopiere den Text und bewahre ihn sicher auf. Zum Wiederherstellen füge ihn ein oder wähle eine Datei.</p>
+ <textarea id="json" style="min-height:160px" spellcheck="false"></textarea>
+ <div class="row" style="margin-top:12px"><button class="btn" data-act="export">Exportieren</button><button class="btn soft" data-act="copy">Kopieren</button><button class="btn" data-act="import">Importieren</button><label class="btn soft" style="margin:0;cursor:pointer">Datei wählen<input type="file" id="file" accept=".json,application/json" hidden></label></div></div>
+ <div class="card"><h3>Dein Name</h3><p class="muted">Er erscheint in der Begrüßung. Leer lassen, um ihn zu entfernen.</p><div class="add"><input id="nm" value="${esc(S.name||'')}" placeholder="Dein Name" data-enter="setname"><button class="btn" data-act="setname">Speichern</button></div></div>
+ <div class="card"><h3>Aufräumen</h3><p class="muted">Entferne die Beispielbücher, Beispielaufgaben und -einträge, um bei null zu starten.</p><button class="btn soft danger" data-act="clear">Beispieldaten löschen</button></div>`}
+};
+function render(){
+ if(!S.fit)S.fit=[];
+ $('#nav').innerHTML='<div class="logo">Stiller Planer</div>'+TABS.map(([k,i,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}" ${tab===k?'aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</button>`).join('');
+ $('#main').innerHTML=views[tab]();
+ if(tab==='daten')$('#json').value=JSON.stringify(S,null,2);
+}
+function arm(btn,label,fn){if(btn.dataset.armed){clearTimeout(btn._t);delete btn.dataset.armed;fn();return}
+ btn.dataset.armed=1;const o=btn.textContent;btn.textContent=label;btn._t=setTimeout(()=>{btn.textContent=o;delete btn.dataset.armed},3500)}
+function doImport(txt){try{const o=JSON.parse(txt);if(!o||!o.week||!o.books||!o.days)throw 0;S=o;save();render();toast('Daten importiert')}catch(e){toast('Das sieht nicht nach einem gültigen Backup aus')}}
+
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;render();window.scrollTo(0,0);return}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,p=b.dataset.p;
+ if(a==='tog'){set(p,!get(p));render()}
+ else if(a==='set'){const v=b.dataset.v;set(p,'num' in b.dataset?+v:v);render()}
+ else if(a==='filter'){filter=b.dataset.v;render()}
+ else if(a==='del'){const[o,k]=walk(b.dataset.a+'.x');if(o){const arr=get(b.dataset.a);arr.splice(+b.dataset.i,1);save();render()}}
+ else if(a==='adddua'){const i=$('#newdua'),v=i.value.trim();if(!v)return;S.duaList.push({id:'u'+Date.now(),t:v});save();render()}
+ else if(a==='rmdua'){S.duaList=S.duaList.filter(u=>u.id!==b.dataset.id);save();render()}
+ else if(a==='addtask'){const k=b.dataset.k,i=document.querySelector(`[data-newtask="${k}"]`),v=i.value.trim();if(!v)return;(S.week[k]=S.week[k]||[]).push({t:v,done:false,star:false});save();render()}
+ else if(a==='addbook'){const t=$('#bt').value.trim();if(!t){toast('Bitte gib einen Titel ein');return}S.books.unshift({t,a:$('#ba').value.trim(),page:0,total:+$('#btot').value||0,status:'Merkliste',note:''});save();render();toast('Buch gespeichert')}
+ else if(a==='qfit'){$('#fa').value=b.dataset.v;$('#fm').focus()}
+ else if(a==='addfit'){const t=$('#fa').value.trim();if(!t){toast('Bitte gib an, was du gemacht hast');return}S.fit.push({d:$('#fd').value||T,t,min:+$('#fm').value||0,int:$('#fi').value,note:$('#fn').value.trim()});save();render();toast('Einheit eingetragen')}
+ else if(a==='setname'){S.name=$('#nm').value.trim();save();render();toast(S.name?'Name gespeichert':'Name entfernt')}
+ else if(a==='reset')arm(b,'Wirklich zurücksetzen?',()=>{S.days[T]=emptyDay();save();render();toast('Heute zurückgesetzt')});
+ else if(a==='clear')arm(b,'Wirklich alles leeren?',()=>{WD.forEach(([k])=>S.week[k]=[]);S.books=[];S.fit=[];S.days={};save();render();toast('Beispieldaten gelöscht')});
+ else if(a==='export'){$('#json').value=JSON.stringify(S,null,2);try{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([$('#json').value],{type:'application/json'}));l.download='planer-backup-'+T+'.json';l.click()}catch(x){}toast('Backup unten im Feld bereit')}
+ else if(a==='copy'){const t=$('#json');t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Kopiert'),()=>{document.execCommand('copy');toast('Kopiert')})}catch(x){try{document.execCommand('copy');toast('Kopiert')}catch(y){}}}
+ else if(a==='import')doImport($('#json').value);
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.p)return;
+ const v='num' in t.dataset?(+t.value||0):t.value;set(t.dataset.p,v);
+ if('live' in t.dataset){const m=t.dataset.p.match(/books\.(\d+)/);const b=S.books[+m[1]];const c=t.closest('.card');c.querySelector('.bar i').style.width=prog(b.page,b.total)+'%';c.querySelector('.bar+.muted').textContent=prog(b.page,b.total)+' % gelesen'}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='file'&&t.files[0]){const r=new FileReader();r.onload=()=>doImport(r.result);r.readAsText(t.files[0]);return}
+ if(t.dataset.re!==undefined){set(t.dataset.p,t.value);render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.enter){const b=e.target.parentElement.querySelector('[data-act]');b&&b.click()}});
+render();
+</script>
+</body>
+</html>
