@@ -1,0 +1,13 @@
+{
+  "name": "Stiller Planer",
+  "short_name": "Stiller Planer",
+  "start_url": "./",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
