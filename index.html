@@ -18,12 +18,17 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0
 h1{font-size:2.3rem;line-height:1.1}h2{font-size:1.5rem}h3{font-size:1.15rem}
 .app{display:flex;min-height:100vh;position:relative;z-index:1}
 nav{width:200px;padding:28px 16px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
-nav .logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;color:var(--pink);padding:0 12px 18px}
+nav .logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;color:var(--pink);padding:0 4px 18px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.navtog,#navopen{all:unset;cursor:pointer;font:400 1rem/1 'DM Sans',sans-serif;color:var(--mut);padding:5px 9px;border-radius:99px;border:1px solid var(--line)}
+.navtog:hover,#navopen:hover{color:var(--gold);border-color:var(--gold)}
+#navopen{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:14px;z-index:8;background:rgba(29,25,34,.88);backdrop-filter:blur(4px)}
+.navtog:focus-visible,#navopen:focus-visible{outline:2px solid var(--pink)}
+@media(min-width:801px){body.navhide nav{display:none}body.navhide #navopen{display:block}}
 nav button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;color:var(--mut);display:flex;gap:10px;align-items:center}
 nav button:hover{color:var(--txt)}
 nav button.on{background:var(--bg2);color:var(--gold);box-shadow:inset 2px 0 0 var(--gold)}
 nav button:focus-visible,.btn:focus-visible,.chip:focus-visible,.chk:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-main{flex:1;max-width:920px;padding:36px 32px 80px;margin:0 auto;width:100%}
+main{flex:1;max-width:920px;padding:56px 32px 80px;margin:0 auto;width:100%}
 .sub{color:var(--mut);margin:6px 0 28px}
 .card{background:rgba(34,29,40,.88);backdrop-filter:blur(3px);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.25);margin-bottom:18px}
 .card h3{margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -72,6 +77,10 @@ label{display:block;color:var(--mut);font-size:.85rem;margin:12px 0 5px}
 .ib>*{opacity:0;transform:translateY(10px);animation:rise .9s ease forwards}
 .ib>*:nth-child(2){animation-delay:.35s}.ib>*:nth-child(3){animation-delay:.8s}.ib>*:nth-child(4){animation-delay:1.2s}.ib>*:nth-child(5){animation-delay:1.7s}
 @keyframes rise{to{opacity:1;transform:none}}
+#lang{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:14px;z-index:8;display:flex;gap:2px;background:rgba(29,25,34,.88);border:1px solid var(--line);border-radius:99px;padding:3px;backdrop-filter:blur(4px)}
+#lang button{all:unset;cursor:pointer;font-size:.72rem;letter-spacing:.06em;padding:4px 10px;border-radius:99px;color:var(--mut)}
+#lang button.on{background:var(--gold);color:var(--bg)}
+#lang button:focus-visible{outline:2px solid var(--pink)}
 .mn{font-size:3.2rem;color:var(--pink);line-height:1}
 .ar{font-size:1.9rem;color:var(--gold);font-family:'Amiri','Noto Naskh Arabic','Geeza Pro',serif;margin:18px 0 10px}
 .ih{font:600 2.5rem/1.15 'Cormorant Garamond',Georgia,serif;color:var(--beige)}
@@ -82,11 +91,12 @@ label{display:block;color:var(--mut);font-size:.85rem;margin:12px 0 5px}
 #toast.on{opacity:1}
 @media(max-width:800px){
 .app{display:block}
-nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-right:0;border-top:1px solid var(--line);z-index:5;gap:0}
+nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;flex-direction:row;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-right:0;border-top:1px solid var(--line);z-index:5;gap:0}
 nav .logo{display:none}
-nav button{flex-direction:column;gap:0;font-size:.66rem;padding:6px 3px}
+nav button{flex:0 0 auto;flex-direction:column;gap:0;font-size:.7rem;padding:6px 11px}
+nav::-webkit-scrollbar{display:none}
 nav button.on{box-shadow:none;background:none}
-main{padding:24px 16px 110px}
+main{padding:58px 16px 110px}
 h1{font-size:1.9rem}
 .prayers{grid-template-columns:repeat(5,1fr);gap:5px}.chk{padding:12px 2px;font-size:.78rem}
 .two{grid-template-columns:1fr}
@@ -100,6 +110,8 @@ h1{font-size:1.9rem}
 <main id="main"></main>
 </div>
 <div id="intro" role="dialog" aria-label="Begrüßung"><div class="ib"><div class="mn" aria-hidden="true">☾</div><div class="ar" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</div><div class="ih" id="ih"></div><div class="ip">Dein ruhiger Raum für heute.</div><span class="tap">Tippe, um zu starten</span></div></div>
+<button id="navopen" data-act="navtog" aria-label="Tabs ausklappen">☰</button>
+<div id="lang" role="group" aria-label="Sprache"></div>
 <div id="toast"></div>
 <script>
 const K='dark-mood-planner-v1';
@@ -111,8 +123,8 @@ const PR=[['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],
 const WD=[['mon','Montag'],['tue','Dienstag'],['wed','Mittwoch'],['thu','Donnerstag'],['fri','Freitag'],['sat','Samstag'],['sun','Sonntag']];
 const MOODS=['ruhig','dankbar','fokussiert','müde','gestresst'];
 const ST=['Lese ich gerade','Gelesen','Merkliste'];
-const TABS=[['deen','☾','Deen'],['woche','▤','Woche'],['buecher','❦','Bücher'],['checkin','☼','Check-in'],['ramadan','☪','Ramadan'],['fitness','♡','Fitness'],['daten','⇅','Daten']];
-let tab='deen',filter='Alle',cur=T,wmode='plan',wOff=0,fOff=0;
+const TABS=[['start','⌂','Start'],['deen','☾','Deen'],['woche','▤','Woche'],['buecher','❦','Bücher'],['checkin','☼','Check-in'],['ramadan','☪','Ramadan'],['fitness','♡','Fitness'],['daten','⇅','Daten']];
+let tab='start',filter='Alle',cur=T,wmode='plan',wOff=0,fOff=0;
 const RQ=[
 ['Wer im Ramadan aus Glauben und in der Hoffnung auf Lohn fastet, dem werden seine früheren Sünden vergeben.','Hadith, Bukhari und Muslim'],
 ['Allahumma innaka ʿafuwwun tuḥibbul-ʿafwa faʿfu ʿanni: O Allah, du bist der Vergebende und liebst das Vergeben, so vergib mir.','Dua, Tirmidhi'],
@@ -144,7 +156,9 @@ const RQ=[
 ['Hasbunallahu wa niʿmal-wakil: Allah genügt uns, und er ist der beste Sachwalter.','Dua, Koran 3:173'],
 ['Wahrlich, Allah liebt die Reumütigen und liebt die, die sich reinigen.','Koran 2:222, sinngemäß'],
 ['Das Ende des Ramadan ist ein Anfang: Nimm eine gute Gewohnheit mit. Taqabbalallahu minna wa minkum.','Erinnerung']];
-const fmtDay=k=>new Date(k+'T00:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+const ramTi=()=>Math.floor((new Date(T+'T00:00')-new Date(S.ram.start+'T00:00'))/864e5)+1;
+const dailyQ=()=>{const ti=ramTi(),i=ti>=1&&ti<=30?ti-1:Math.floor(new Date(T+'T00:00')/864e5)%30,r=RQ[i];return[L==='en'?RQEN[i]:L==='fr'?RQFR[i]:r[0],tx(r[1])]};
+const fmtDay=k=>new Date(k+'T00:00').toLocaleDateString(LC(),{weekday:'long',day:'numeric',month:'long'});
 const dnav=()=>`<div class='row' style='margin-bottom:18px'><button class='chip' data-act='dshift' data-v='-1' aria-label='Vorheriger Tag'>‹</button><span class='muted'>${fmtDay(cur)}${cur===T?' · heute':''}</span><button class='chip' data-act='dshift' data-v='1' aria-label='Nächster Tag' ${cur>=T?'disabled':''}>›</button>${cur!==T?`<button class='chip on' data-act='dtoday'>Heute</button>`:''}</div>`;
 const wtog=()=>`<div class='row' style='margin-bottom:18px'><button class='chip ${wmode==='plan'?'on':''}' data-act='wmode' data-v='plan'>Planer</button><button class='chip ${wmode==='rev'?'on':''}' data-act='wmode' data-v='rev'>Rückblick</button></div>`;
 
@@ -167,24 +181,251 @@ function seed(){
 }
 function load(){try{const r=localStorage.getItem(K);if(r){const o=JSON.parse(r);if(o&&o.week&&o.books)return o}}catch(e){}return seed()}
 let S=load();
+let L=(S.lang==='en'||S.lang==='fr')?S.lang:'de';
+const LC=()=>({de:'de-DE',en:'en-GB',fr:'fr-FR'}[L]);
+const D={};`Stiller Planer|Quiet Planner|Planificateur calme
+Start|Start|Accueil
+Woche|Week|Semaine
+Bücher|Books|Livres
+Check-in|Check-in|Bilan
+Fitness|Fitness|Sport
+Daten|Data|Données
+Dein ruhiger Raum für heute.|Your calm space for today.|Ton espace calme pour aujourd’hui.
+Tippe, um zu starten|Tap to start|Touche pour commencer
+Gute Nacht|Good night|Bonne nuit
+Guten Morgen|Good morning|Bonjour
+Guten Tag|Good day|Bonjour
+Guten Abend|Good evening|Bonsoir
+Uhr||
+Wie darf ich dich nennen?|What should I call you?|Comment puis-je t’appeler ?
+Dein Name|Your name|Ton prénom
+Speichern|Save|Enregistrer
+Öffnen|Open|Ouvrir
+Gefastet|Fasted|Jeûné
+Periode|Period|Règles
+Sonstiges|Other|Autre
+Impuls für heute|Today’s reminder|Rappel du jour
+Gebete|Prayers|Prières
+offen|open|à faire
+verrichtet|done|fait
+Aufgaben|Tasks|Tâches
+Noch nichts geplant.|Nothing planned yet.|Rien de prévu.
+Wochenplaner öffnen|Open weekly planner|Ouvrir le planning
+Wie fühlst du dich?|How are you feeling?|Comment te sens-tu ?
+Sunnah / Nachholen|Sunnah / make-up|Sunna / rattrapage
+z. B. Duha, Witr, Fajr nachgeholt|e.g. Duha, Witr, Fajr made up|p. ex. Duha, Witr, Fajr rattrapé
+Koran|Quran|Coran
+Sure / Juz|Surah / Juz|Sourate / Juz
+z. B. Juz 3|e.g. Juz 3|p. ex. Juz 3
+Seiten / Verse|Pages / verses|Pages / versets
+z. B. 2 Seiten|e.g. 2 pages|p. ex. 2 pages
+Reflexion|Reflection|Réflexion
+Was hat mich berührt?|What touched me?|Qu’est-ce qui m’a touché ?
+Noch keine Duas. Füge unten eine hinzu.|No duas yet. Add one below.|Pas encore de duas. Ajoutes-en une ci-dessous.
+Dua entfernen|Remove dua|Retirer la dua
+Neue tägliche Dua|New daily dua|Nouvelle dua quotidienne
+Hinzufügen|Add|Ajouter
+Meine Duas und Anliegen|My duas and intentions|Mes duas et mes intentions
+Was liegt mir heute am Herzen?|What is on my heart today?|Qu’ai-je sur le cœur aujourd’hui ?
+Morgen-Dua|Morning dua|Dua du matin
+Ayat al-Kursi nach dem Gebet|Ayat al-Kursi after prayer|Ayat al-Kursi après la prière
+Dua vor dem Essen|Dua before eating|Dua avant le repas
+Dua vor dem Schlafen|Dua before sleeping|Dua avant de dormir
+Vorheriger Tag|Previous day|Jour précédent
+Nächster Tag|Next day|Jour suivant
+Heute|Today|Aujourd’hui
+Drei Dinge zählen pro Tag. Der Stern markiert deine Priorität.|Three things matter each day. The star marks your priority.|Trois choses comptent par jour. L’étoile marque ta priorité.
+Planer|Planner|Planning
+Rückblick|Review|Rétrospective
+Noch frei.|Still free.|Encore libre.
+Aufgabe|Task|Tâche
+Priorität|Priority|Priorité
+Löschen|Delete|Supprimer
+Rückblick: tippe einen Tag an, um ihn zu öffnen und zu bearbeiten.|Review: tap a day to open and edit it.|Rétrospective : touche un jour pour l’ouvrir et le modifier.
+Vorherige Woche|Previous week|Semaine précédente
+Nächste Woche|Next week|Semaine suivante
+kein Check-in|no check-in|pas de bilan
+Montag|Monday|Lundi
+Dienstag|Tuesday|Mardi
+Mittwoch|Wednesday|Mercredi
+Donnerstag|Thursday|Jeudi
+Freitag|Friday|Vendredi
+Samstag|Saturday|Samedi
+Sonntag|Sunday|Dimanche
+ruhig|calm|calme
+dankbar|grateful|reconnaissant·e
+fokussiert|focused|concentré·e
+müde|tired|fatigué·e
+gestresst|stressed|stressé·e
+Was du liest und was bleibt.|What you read and what stays.|Ce que tu lis et ce qui reste.
+Alle|All|Tous
+Lese ich gerade|Currently reading|En cours de lecture
+Gelesen|Read|Lu
+Merkliste|Wishlist|À lire
+Buch löschen|Delete book|Supprimer le livre
+Aktuelle Seite|Current page|Page actuelle
+Gesamtseiten|Total pages|Nombre de pages
+Status|Status|Statut
+Erkenntnis|Insight|Enseignement
+Was nehme ich mit?|What do I take away?|Qu’est-ce que j’en retiens ?
+Hier ist noch nichts. Füge unten dein erstes Buch hinzu.|Nothing here yet. Add your first book below.|Rien ici pour l’instant. Ajoute ton premier livre ci-dessous.
+Neues Buch|New book|Nouveau livre
+Titel|Title|Titre
+Autor/in|Author|Auteur·e
+Buch speichern|Save book|Enregistrer le livre
+Energie|Energy|Énergie
+Was war heute gut? Wofür bin ich dankbar?|What was good today? What am I grateful for?|Qu’est-ce qui était bien aujourd’hui ? De quoi suis-je reconnaissant·e ?
+Ein paar Sätze reichen.|A few sentences are enough.|Quelques phrases suffisent.
+Letzte 7 Tage|Last 7 days|7 derniers jours
+Heute zurücksetzen|Reset today|Réinitialiser aujourd’hui
+Diesen Tag zurücksetzen|Reset this day|Réinitialiser ce jour
+Wirklich zurücksetzen?|Really reset?|Vraiment réinitialiser ?
+Minuten pro Tag|Minutes per day|Minutes par jour
+diese Woche|this week|cette semaine
+Einheit eintragen|Log a workout|Ajouter une séance
+Was hast du gemacht?|What did you do?|Qu’as-tu fait ?
+z. B. Pilates|e.g. Pilates|p. ex. Pilates
+Dauer in Minuten|Duration in minutes|Durée en minutes
+Intensität|Intensity|Intensité
+leicht|light|légère
+mittel|medium|moyenne
+intensiv|intense|intense
+Datum|Date|Date
+Notiz|Note|Note
+Wie hat es sich angefühlt?|How did it feel?|Comment était-ce ?
+Eintragen|Log|Enregistrer
+Einheiten dieser Woche|Workouts this week|Séances de cette semaine
+Keine Einheiten in dieser Woche.|No workouts this week.|Aucune séance cette semaine.
+Spaziergang|Walk|Promenade
+Laufen|Running|Course
+Krafttraining|Strength training|Musculation
+Radfahren|Cycling|Vélo
+Schwimmen|Swimming|Natation
+Alles bleibt in diesem Browser. Sichere es hier als JSON.|Everything stays in this browser. Back it up here as JSON.|Tout reste dans ce navigateur. Sauvegarde-le ici en JSON.
+Sicherung|Backup|Sauvegarde
+Kopiere den Text und bewahre ihn sicher auf. Zum Wiederherstellen füge ihn ein oder wähle eine Datei.|Copy the text and keep it safe. To restore, paste it in or choose a file.|Copie le texte et garde-le en lieu sûr. Pour restaurer, colle-le ou choisis un fichier.
+Exportieren|Export|Exporter
+Kopieren|Copy|Copier
+Importieren|Import|Importer
+Datei wählen|Choose file|Choisir un fichier
+Er erscheint in der Begrüßung. Leer lassen, um ihn zu entfernen.|It appears in the greeting. Leave empty to remove it.|Il apparaît dans le message d’accueil. Laisse vide pour le retirer.
+Aufräumen|Clean up|Nettoyage
+Entferne die Beispielbücher, Beispielaufgaben und -einträge, um bei null zu starten.|Remove the sample books, tasks and entries to start fresh.|Supprime les livres, tâches et entrées d’exemple pour repartir de zéro.
+Beispieldaten löschen|Delete sample data|Supprimer les données d’exemple
+Wirklich alles leeren?|Really clear everything?|Vraiment tout effacer ?
+Buch gespeichert|Book saved|Livre enregistré
+Bitte gib einen Titel ein|Please enter a title|Saisis un titre
+Bitte gib an, was du gemacht hast|Please say what you did|Indique ce que tu as fait
+Einheit eingetragen|Workout logged|Séance enregistrée
+Name gespeichert|Name saved|Prénom enregistré
+Name entfernt|Name removed|Prénom retiré
+Tag zurückgesetzt|Day reset|Jour réinitialisé
+Beispieldaten gelöscht|Sample data deleted|Données d’exemple supprimées
+Backup unten im Feld bereit|Backup ready in the field below|Sauvegarde prête dans le champ ci-dessous
+Kopiert|Copied|Copié
+Daten importiert|Data imported|Données importées
+Das sieht nicht nach einem gültigen Backup aus|That doesn’t look like a valid backup|Cela ne ressemble pas à une sauvegarde valide
+Bilanz|Summary|Bilan
+Periode:|Period:|Règles :
+Tage|days|jours
+Sonstiges (krank, Reise):|Other (ill, travelling):|Autre (maladie, voyage) :
+Nachzuholen|To make up|À rattraper
+Schon nachgeholt:|Already made up:|Déjà rattrapés :
+Weniger|Less|Moins
+Mehr|More|Plus
+Beginn von Ramadan (je nach Mondsichtung kann er abweichen)|Start of Ramadan (may vary with moon sighting)|Début du Ramadan (peut varier selon l’observation de la lune)
+Die 30 Tage|The 30 days|Les 30 jours
+Tarawih|Taraweeh|Tarawih
+Wasser (Gläser)|Water (glasses)|Eau (verres)
+Weniger Wasser|Less water|Moins d’eau
+Mehr Wasser|More water|Plus d’eau
+Sadaqa / Gutes getan|Sadaqa / good deeds|Sadaqa / bonnes actions
+Koran-Juz|Quran Juz|Juz du Coran
+Ramadan ist vorbei. Denk ans Nachholen.|Ramadan is over. Remember to make up missed days.|Le Ramadan est terminé. Pense à rattraper tes jours.
+Hadith, Bukhari und Muslim|Hadith, Bukhari and Muslim|Hadith, Boukhari et Mouslim
+Hadith, Abu Dawud und Tirmidhi|Hadith, Abu Dawud and Tirmidhi|Hadith, Abou Dawoud et Tirmidhi
+Hadith, Ibn Madscha|Hadith, Ibn Majah|Hadith, Ibn Majah
+Dua beim Fastenbrechen, Abu Dawud|Dua when breaking the fast, Abu Dawud|Dua pour la rupture du jeûne, Abou Dawoud
+Koran 97:3 und Hadith, sinngemäß|Quran 97:3 and Hadith, paraphrased|Coran 97:3 et hadith, sens général
+Erinnerung|Reminder|Rappel
+Erinnerung, nach einem Hadith in Bukhari|Reminder, after a hadith in Bukhari|Rappel, d’après un hadith de Boukhari
+Familie anrufen|Call family|Appeler la famille
+Wochenziele festlegen|Set weekly goals|Fixer les objectifs de la semaine
+Einkauf planen|Plan shopping|Planifier les courses
+Kapitel 3 lesen|Read chapter 3|Lire le chapitre 3
+Wohnung aufräumen|Tidy the apartment|Ranger l’appartement
+Woche reflektieren|Reflect on the week|Faire le bilan de la semaine
+Beispiel: Ein Vers, der mich heute begleitet.|Example: A verse that stays with me today.|Exemple : un verset qui m’accompagne aujourd’hui.
+Beispielbuch: Stille Tage|Example book: Quiet Days|Livre d’exemple : Jours calmes
+Beispielbuch: Der Garten|Example book: The Garden|Livre d’exemple : Le jardin
+Beispielbuch: Wege|Example book: Paths|Livre d’exemple : Chemins
+A. Autorin|A. Author|A. Auteure
+B. Autor|B. Author|B. Auteur
+C. Autorin|C. Author|C. Auteure
+Kleine Rituale wirken stärker als große Vorsätze.|Small rituals work better than big resolutions.|Les petits rituels sont plus efficaces que les grandes résolutions.
+Sehr tröstlich.|Very comforting.|Très réconfortant.
+Beispiel: Frische Luft nach dem Asr.|Example: Fresh air after Asr.|Exemple : de l’air frais après Asr.
+Tabs einklappen|Hide tabs|Masquer les onglets
+Tabs ausklappen|Show tabs|Afficher les onglets`.split('\n').forEach(l=>{const p=l.split('|');if(p.length>2)D[p[0]]=[p[1],p[2]]});
+const w=k=>{const v=D[k];return v?v[L==='en'?0:1]:k};
+const en=()=>L==='en';
+const RULES=[
+[/^(\d+) von (\d+)$/,(m,a,b)=>a+(en()?' of ':' sur ')+b],
+[/^(\d+) von 5 heute$/,(m,a)=>a+(en()?' of 5 today':' sur 5 aujourd’hui')],
+[/^(\d+)\/(\d+) erledigt$/,(m,a,b)=>a+'/'+b+(en()?' done':' faites')],
+[/^(\d+) % gelesen$/,(m,a)=>a+(en()?' % read':' % lu')],
+[/^Noch (\d+) Tage? bis Ramadan$/,(m,a)=>en()?'Only '+a+(a==1?' day':' days')+' until Ramadan':'Encore '+a+(a==1?' jour':' jours')+' avant le Ramadan'],
+[/^Heute ist Tag (\d+)$/,(m,a)=>en()?'Today is day '+a:'Aujourd’hui, jour '+a],
+[/^Tag (\d+)$/,(m,a)=>(en()?'Day ':'Jour ')+a],
+[/^(\d+) Tage$/,(m,a)=>a+(en()?' days':' jours')],
+[/^(\d+) Tage gefastet$/,(m,a)=>a+(en()?' days fasted':' jours jeûnés')],
+[/^Sadaqa Tag (\d+)$/,(m,a)=>'Sadaqa '+(en()?'day ':'jour ')+a],
+[/^(Diese Woche|Woche): (\d+) (?:Einheit|Einheiten), (\d+) Minuten\.$/,(m,p,n,min)=>en()?(p==='Woche'?'Week':'This week')+': '+n+(n==1?' workout, ':' workouts, ')+min+' minutes.':(p==='Woche'?'Semaine':'Cette semaine')+' : '+n+(n==1?' séance, ':' séances, ')+min+' minutes.'],
+[/^(\d+) Min(?: · (.+))?$/,(m,a,b)=>a+' min'+(b?' · '+w(b):'')],
+[/^(.*) · diese Woche$/,(m,a)=>a+' · '+w('diese Woche')],
+[/^(.*) · heute$/,(m,a)=>a+' · '+(en()?'today':'aujourd’hui')],
+[/^Gebete (\d+)\/5 · Duas (\d+)\/(\d+)(.*)$/,(m,a,b,c,r)=>w('Gebete')+' '+a+'/5 · Duas '+b+'/'+c+r.replace(/ · Fitness (\d+) Min/,' · Fitness $1 min')],
+[/^(.*) · Energie (\d)\/5$/,(m,a,b)=>w(a)+' · '+(en()?'Energy ':'Énergie ')+b+'/5'],
+[/^Eine Minute für dich, (.*)\.$/,(m,a)=>(en()?'A minute for you, ':'Une minute pour toi, ')+a+'.'],
+[/^Koran ([\d:]+), sinngemäß$/,(m,a)=>(en()?'Quran ':'Coran ')+a+(en()?', paraphrased':', sens général')],
+[/^Dua, Koran ([\d:]+)$/,(m,a)=>'Dua, '+(en()?'Quran ':'Coran ')+a]
+];
+const tr=s=>{const k=s.trim();if(!k)return s;let r;if(D[k])r=w(k);else{for(const[re,f]of RULES){const m=k.match(re);if(m){r=f(...m);break}}}return r===undefined?s:s.replace(k,()=>r)};
+const tx=s=>L==='de'?s:tr(String(s));
+function applyLang(root){if(L==='de'||!root)return;const wk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(wk.nextNode())ns.push(wk.currentNode);
+ ns.forEach(n=>{const p=n.parentNode&&n.parentNode.nodeName;if(p==='TEXTAREA'||p==='SCRIPT'||p==='STYLE')return;const r=tr(n.nodeValue);if(r!==n.nodeValue)n.nodeValue=r});
+ root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>['placeholder','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v){const r=tr(v);if(r!==v)e.setAttribute(a,r)}}))}
+const RQEN=["Whoever fasts Ramadan out of faith and hoping for reward will have their previous sins forgiven.", "Allahumma innaka ʿafuwwun tuḥibbul-ʿafwa faʿfu ʿanni: O Allah, You are the Forgiving and love forgiveness, so forgive me.", "Fasting is a shield.", "The fasting person has two joys: when breaking the fast and when meeting their Lord.", "And when My servants ask you about Me: I am near. I answer the call of the caller when he calls on Me.", "Dhahaba ẓ-ẓamaʾu wabtallatil-ʿurūqu wa thabatal-ajru inshaAllah: The thirst is gone, the veins are moist, and the reward is certain, God willing.", "Whoever feeds a fasting person receives the same reward as them, without reducing theirs.", "The month of Ramadan, in which the Quran was revealed as guidance for mankind.", "Allah does not burden a soul beyond its capacity.", "Eat suhoor, for in suhoor there is blessing.", "Whoever spends the nights of Ramadan in prayer out of faith and hoping for reward will have their previous sins forgiven.", "The most beloved deeds to Allah are the most consistent, even if small.", "Indeed, with hardship comes ease.", "Our Lord, give us good in this world and good in the next, and protect us from the punishment of the Fire.", "The best among you are those who learn the Quran and teach it.", "When Ramadan begins, the gates of Paradise are opened and the gates of Hellfire are closed.", "The Night of Decree is better than a thousand months. Seek it in the odd nights of the last ten days.", "Remember Me, and I will remember you.", "Fasting is more than giving up food and drink: guard your tongue and your conduct as well.", "Charity extinguishes sins as water extinguishes fire.", "Truly, in the remembrance of Allah do hearts find rest.", "Rabbi zidni ʿilma: My Lord, increase me in knowledge.", "Whoever does not thank people does not thank Allah.", "You don’t have to be perfect. Start where you are today, and keep going.", "Indeed, Allah is with the patient.", "The fasting person has a supplication at the time of breaking the fast that is not rejected.", "The breath of the fasting person is better to Allah than the scent of musk.", "Hasbunallahu wa niʿmal-wakil: Allah is sufficient for us, and He is the best disposer of affairs.", "Indeed, Allah loves those who repent and those who purify themselves.", "The end of Ramadan is a beginning: take one good habit with you. Taqabbalallahu minna wa minkum."],RQFR=["Celui qui jeûne le Ramadan par foi et en espérant la récompense verra ses péchés passés pardonnés.", "Allahumma innaka ʿafuwwun tuḥibbul-ʿafwa faʿfu ʿanni : Ô Allah, Tu es Celui qui pardonne et Tu aimes le pardon, alors pardonne-moi.", "Le jeûne est un bouclier.", "Celui qui jeûne a deux joies : lorsqu’il rompt le jeûne et lorsqu’il rencontrera son Seigneur.", "Et quand mes serviteurs t’interrogent sur moi : je suis proche. J’exauce l’appel de celui qui m’invoque.", "Dhahaba ẓ-ẓamaʾu wabtallatil-ʿurūqu wa thabatal-ajru inshaAllah : La soif est partie, les veines sont humectées, et la récompense est assurée, si Dieu le veut.", "Celui qui donne à manger à une personne qui jeûne reçoit la même récompense qu’elle, sans que la sienne soit diminuée.", "Le mois de Ramadan, durant lequel le Coran a été révélé comme guide pour les hommes.", "Allah n’impose à aucune âme plus qu’elle ne peut supporter.", "Prenez le suhoor, car il y a de la bénédiction dans le suhoor.", "Celui qui passe les nuits du Ramadan en prière par foi et en espérant la récompense verra ses péchés passés pardonnés.", "Les actes les plus aimés d’Allah sont les plus réguliers, même s’ils sont petits.", "Certes, avec la difficulté vient la facilité.", "Notre Seigneur, accorde-nous un bien ici-bas et un bien dans l’au-delà, et protège-nous du châtiment du Feu.", "Le meilleur d’entre vous est celui qui apprend le Coran et l’enseigne.", "Quand le Ramadan commence, les portes du Paradis sont ouvertes et les portes de l’Enfer sont fermées.", "La Nuit du Destin vaut mieux que mille mois. Cherche-la dans les nuits impaires des dix derniers jours.", "Souvenez-vous de moi, et je me souviendrai de vous.", "Le jeûne, c’est plus que renoncer à manger et à boire : garde aussi ta langue et ta conduite.", "L’aumône efface les fautes comme l’eau éteint le feu.", "C’est par le rappel d’Allah que les cœurs trouvent la quiétude.", "Rabbi zidni ʿilma : Mon Seigneur, accrois ma science.", "Celui qui ne remercie pas les gens ne remercie pas Allah.", "Tu n’as pas à être parfait·e. Commence là où tu en es aujourd’hui, et continue.", "Certes, Allah est avec les patients.", "Celui qui jeûne a, au moment de rompre le jeûne, une invocation qui n’est pas rejetée.", "L’odeur de la bouche de celui qui jeûne est meilleure auprès d’Allah que le parfum du musc.", "Hasbunallahu wa niʿmal-wakil : Allah nous suffit, et Il est le meilleur garant.", "Certes, Allah aime ceux qui se repentent et ceux qui se purifient.", "La fin du Ramadan est un début : emporte une bonne habitude avec toi. Taqabbalallahu minna wa minkum."];
+
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 const day=()=>S.days[cur]||(S.days[cur]=emptyDay());
 function walk(path,create){const p=path.split('.');let o=S,s=0;if(p[0]==='day'){o=day();s=1}for(let i=s;i<p.length-1;i++){if(o[p[i]]==null){if(!create)return[null];o[p[i]]={}}o=o[p[i]]}return[o,p[p.length-1]]}
 const get=p=>{const[o,k]=walk(p);return o?o[k]:undefined};
 const set=(p,v)=>{const[o,k]=walk(p,true);if(o){o[k]=v;save()}};
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+function toast(m){const t=$('#toast');t.textContent=tx(m);t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
 
 const prog=(a,b)=>b>0?Math.min(100,Math.round(a/b*100)):0;
 const box=(path,on)=>`<button class="box ${on?'on':''}" data-act="tog" data-p="${path}" aria-pressed="${!!on}">${on?'✓':''}</button>`;
-const hello=()=>{const h=new Date().getHours();return h<5?'Gute Nacht':h<11?'Guten Morgen':h<18?'Guten Tag':h<22?'Guten Abend':'Gute Nacht'};
-const dateStr=()=>new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
-const timeStr=()=>new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+const hello=()=>{const h=new Date().getHours();return tx(h<5?'Gute Nacht':h<11?'Guten Morgen':h<18?'Guten Tag':h<22?'Guten Abend':'Gute Nacht')};
+const dateStr=()=>new Date().toLocaleDateString(LC(),{weekday:'long',day:'numeric',month:'long'});
+const timeStr=()=>new Date().toLocaleTimeString(LC(),{hour:'2-digit',minute:'2-digit'});
 setInterval(()=>{document.querySelectorAll('.clock').forEach(e=>e.textContent=timeStr());document.querySelectorAll('.greet').forEach(e=>e.textContent=hello()+(S.name?', '+S.name:''))},15000);
 
 const views={
+start(){const d=day(),np=PR.filter(([k])=>d.prayers[k]).length,R=S.ram,ti=ramTi(),q=dailyQ();
+ const wi=(new Date().getDay()+6)%7,wk=WD[wi][0];
+ const tasks=(S.week[wk]||[]).map((x,j)=>({x,j})).sort((a,b)=>(b.x.star?1:0)-(a.x.star?1:0)).slice(0,5);
+ const v=R.st[ti]||'';
+ const ram=ti<=30&&ti>=-59?`<div class='card' style='border-color:var(--gold)'><h3>Ramadan <small><button class='chip' style='padding:3px 12px' data-tab='ramadan'>Öffnen</button></small></h3><div class='muted'>${ti<1?`Noch ${1-ti} ${1-ti===1?'Tag':'Tage'} bis Ramadan`:`Heute ist Tag ${ti}`}</div>${ti>=1?`<div class='row' style='margin-top:10px;gap:6px'>${[['fast','Gefastet'],['period','Periode'],['other','Sonstiges']].map(([k,l])=>`<button class='chip ${v===k?'on':''}' style='padding:5px 12px;font-size:.85rem' data-act='rst' data-n='${ti}' data-v='${k}'>${l}</button>`).join('')}</div>`:''}</div>`:'';
+ return`<h1 class='greet'>${hello()}${S.name?', '+esc(S.name):''}</h1><p class='sub'>${dateStr()}, <span class='clock'>${timeStr()}</span> Uhr</p>${S.name?'':`<div class='card'><label for='nm' style='margin-top:0'>Wie darf ich dich nennen?</label><div class='add'><input id='nm' placeholder='Dein Name' data-enter='setname'><button class='btn' data-act='setname'>Speichern</button></div></div>`}
+ ${ram}
+ <div class='card'><span class='status'>Impuls für heute</span><div class='quote'>${esc(q[0])}</div><div class='muted'>${esc(q[1])}</div></div>
+ <div class='card'><h3>Gebete <small>${np} von 5 heute</small></h3><div class='prayers'>${PR.map(([k,l])=>`<button class='chk ${d.prayers[k]?'on':''}' data-act='tog' data-p='day.prayers.${k}' aria-pressed='${!!d.prayers[k]}'><b>${l}</b>${d.prayers[k]?'✓':'offen'}</button>`).join('')}</div></div>
+ <div class='card'><h3>Aufgaben <small>${WD[wi][1]}</small></h3>${tasks.map(({x,j})=>`<div class='item'>${box(`week.${wk}.${j}.done`,x.done)}<span class='t ${x.done?'done':''}'>${esc(x.t)}</span>${x.star?`<span class='status'>★</span>`:''}</div>`).join('')||`<p class='muted'>Noch nichts geplant.</p>`}<div class='row' style='margin-top:10px'><button class='chip' data-tab='woche'>Wochenplaner öffnen</button></div></div>
+ <div class='card'><h3>Wie fühlst du dich? <small><button class='chip' style='padding:3px 12px' data-tab='checkin'>Check-in</button></small></h3><div class='row'>${MOODS.map(m=>`<button class='chip ${d.mood===m?'on':''}' data-act='set' data-p='day.mood' data-v='${m}' aria-pressed='${d.mood===m}'>${m}</button>`).join('')}</div></div>`},
 deen(){const d=day(),n=PR.filter(([k])=>d.prayers[k]).length;
  const duas=S.duaList.map(u=>`<div class="item">${box('day.duas.'+u.id,d.duas[u.id])}<span class="t ${d.duas[u.id]?'done':''}">${esc(u.t)}</span><button class="x" data-act="rmdua" data-id="${u.id}" aria-label="Dua entfernen">×</button></div>`).join('')||'<p class="muted">Noch keine Duas. Füge unten eine hinzu.</p>';
- return`<h1 class="greet">${hello()}${S.name?', '+esc(S.name):''}</h1><p class="sub">${dateStr()}, <span class="clock">${timeStr()}</span> Uhr</p>${S.name?'':`<div class="card"><label for="nm" style="margin-top:0">Wie darf ich dich nennen?</label><div class="add"><input id="nm" placeholder="Dein Name" data-enter="setname"><button class="btn" data-act="setname">Speichern</button></div></div>`}
+ return`<h1 class="greet">${hello()}${S.name?', '+esc(S.name):''}</h1><p class="sub">${dateStr()}, <span class="clock">${timeStr()}</span> Uhr</p>
  ${dnav()}<div class="card"><h3>Gebete <small>${n} von 5 heute</small></h3>
  <div class="prayers">${PR.map(([k,l])=>`<button class="chk ${d.prayers[k]?'on':''}" data-act="tog" data-p="day.prayers.${k}" aria-pressed="${!!d.prayers[k]}"><b>${l}</b>${d.prayers[k]?'verrichtet':'offen'}</button>`).join('')}</div>
  <label for="sun">Sunnah / Nachholen</label><input id="sun" data-p="day.sunnah" value="${esc(d.sunnah)}" placeholder="z. B. Duha, Witr, Fajr nachgeholt"></div>
@@ -202,12 +443,12 @@ buecher(){const L=S.books.map((b,i)=>({b,i})).filter(o=>filter==='Alle'||o.b.sta
  const cards=L.map(({b,i})=>`<div class="card"><h3>${esc(b.t)}<button class="x" data-act="del" data-a="books" data-i="${i}" aria-label="Buch löschen">×</button></h3><div class="muted">${esc(b.a)}</div>
  <div class="bar"><i style="width:${prog(b.page,b.total)}%"></i></div><div class="muted">${prog(b.page,b.total)} % gelesen</div>
  <div class="two"><div><label for="p${i}">Aktuelle Seite</label><input id="p${i}" type="number" min="0" data-p="books.${i}.page" data-num data-live value="${b.page}"></div><div><label for="g${i}">Gesamtseiten</label><input id="g${i}" type="number" min="0" data-p="books.${i}.total" data-num data-live value="${b.total}"></div></div>
- <label for="s${i}">Status</label><select id="s${i}" data-p="books.${i}.status" data-re>${ST.map(s=>`<option ${s===b.status?'selected':''}>${s}</option>`).join('')}</select>
+ <label for="s${i}">Status</label><select id="s${i}" data-p="books.${i}.status" data-re>${ST.map(s=>`<option value="${s}" ${s===b.status?'selected':''}>${s}</option>`).join('')}</select>
  <label for="n${i}">Erkenntnis</label><textarea id="n${i}" data-p="books.${i}.note" placeholder="Was nehme ich mit?">${esc(b.note)}</textarea></div>`).join('')||'<p class="muted">Hier ist noch nichts. Füge unten dein erstes Buch hinzu.</p>';
  return`<h1>Bücher</h1><p class="sub">Was du liest und was bleibt.</p><div class="row" style="margin-bottom:18px">${['Alle',...ST].map(s=>`<button class="chip ${filter===s?'on':''}" data-act="filter" data-v="${s}">${s}</button>`).join('')}</div><div class="grid">${cards}</div>
  <div class="card" style="margin-top:18px"><h3>Neues Buch</h3><div class="two"><input id="bt" placeholder="Titel"><input id="ba" placeholder="Autor/in"></div><div class="add"><input id="btot" type="number" min="1" placeholder="Gesamtseiten"><button class="btn" data-act="addbook">Buch speichern</button></div></div>`},
 checkin(){const d=day();
- const hist=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i);const e=S.days[dk(x)];return`<span>${x.toLocaleDateString('de-DE',{weekday:'short'})}<em>${e&&e.mood?esc(e.mood.slice(0,4)):'·'}</em></span>`}).join('');
+ const hist=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i);const e=S.days[dk(x)];return`<span>${x.toLocaleDateString(LC(),{weekday:'short'})}<em>${e&&e.mood?esc(e.mood.slice(0,4)):'·'}</em></span>`}).join('');
  return`<h1>Check-in</h1><p class="sub">Eine Minute für dich, ${dateStr()}.</p>
  ${dnav()}<div class="card"><h3>Wie fühlst du dich?</h3><div class="row">${MOODS.map(m=>`<button class="chip ${d.mood===m?'on':''}" data-act="set" data-p="day.mood" data-v="${m}" aria-pressed="${d.mood===m}">${m}</button>`).join('')}</div>
  <label>Energie</label><div class="row">${[1,2,3,4,5].map(n=>`<button class="chip ${d.energy===n?'on':''}" data-act="set" data-p="day.energy" data-v="${n}" data-num aria-pressed="${d.energy===n}">${n}</button>`).join('')}</div>
@@ -215,7 +456,7 @@ checkin(){const d=day();
  <div class="card"><h3>Letzte 7 Tage</h3><div class="dots">${hist}</div></div>
  <button class="btn soft danger" data-act="reset">${cur===T?'Heute':'Diesen Tag'} zurücksetzen</button>`},
 review(){const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7)+wOff*7);const e=new Date(m);e.setDate(m.getDate()+6);
- const f=x=>x.toLocaleDateString('de-DE',{day:'numeric',month:'numeric'});
+ const f=x=>x.toLocaleDateString(LC(),{day:'numeric',month:'numeric'});
  const rows=[...Array(7)].map((_,i)=>{const x=new Date(m);x.setDate(m.getDate()+i);const k=dk(x),d=S.days[k],fut=k>T;
   const p=d?PR.filter(([q])=>d.prayers[q]).length:0,du=d?S.duaList.filter(u=>d.duas[u.id]).length:0,fm=S.fit.filter(z=>z.d===k).reduce((a,z)=>a+(+z.min||0),0);
   return`<div class='card rv ${k===T?'today':''}' ${fut?'':`data-act='goday' data-v='${k}' tabindex='0' role='button'`} style='${fut?'opacity:.5;cursor:default;':''}'><h3>${WD[i][1]}<small>${f(x)}${k===T?' · heute':''}</small></h3><div class='muted'>Gebete ${p}/5 · Duas ${du}/${S.duaList.length}${d&&d.quran.where?' · '+esc(d.quran.where):''}${fm?' · Fitness '+fm+' Min':''}</div><div class='muted'>${d&&d.mood?esc(d.mood)+(d.energy?' · Energie '+d.energy+'/5':''):'kein Check-in'}</div>${d&&d.reflection?`<div class='muted' data-act='goref' data-v='${k}' tabindex='0' role='button' style='font-style:italic;margin-top:4px;text-decoration:underline dotted;text-underline-offset:3px'>„${esc(d.reflection.slice(0,90))}${d.reflection.length>90?'…':''}“</div>`:''}</div>`}).join('');
@@ -223,29 +464,28 @@ review(){const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7)+wOff*7);con
 ramadan(){const R=S.ram;if(!R.start)R.start='2027-02-08';const st=R.st,cnt=v=>Object.values(st).filter(x=>x===v).length;
  const fast=cnt('fast'),per=cnt('period'),oth=cnt('other'),left=Math.max(0,per+oth-(R.qada||0));
  const s0=new Date(R.start+'T00:00');const ti=Math.floor((new Date(T+'T00:00')-s0)/864e5)+1;
- const q=RQ[ti>=1&&ti<=30?ti-1:Math.floor(new Date(T+'T00:00')/864e5)%30];const info=ti<1?`Noch ${1-ti} Tage bis Ramadan`:ti<=30?`Heute ist Tag ${ti}`:'Ramadan ist vorbei. Denk ans Nachholen.';
+ const info=ti<1?`Noch ${1-ti} Tage bis Ramadan`:ti<=30?`Heute ist Tag ${ti}`:'Ramadan ist vorbei. Denk ans Nachholen.';
  const cells=[...Array(30)].map((_,i)=>{const n=i+1,x=new Date(s0);x.setDate(s0.getDate()+i);const v=st[n]||'';
-  return`<div class='card' style='margin:0;padding:14px;${n===ti?'border-color:var(--gold)':''}'><div class='row' style='justify-content:space-between'><b style='font-weight:500'>Tag ${n}</b><span class='muted'>${x.toLocaleDateString('de-DE',{day:'numeric',month:'numeric'})}</span></div><div class='row' style='margin:8px 0 6px;gap:6px'>${[['fast','Gefastet'],['period','Periode'],['other','Sonstiges']].map(([k,l])=>`<button class='chip ${v===k?'on':''}' style='padding:5px 10px;font-size:.8rem' data-act='rst' data-n='${n}' data-v='${k}'>${l}</button>`).join('')}</div><div class='item' style='border:0;padding:2px 0'>${box('ram.tw.'+n,R.tw[n])}<span class='muted'>Tarawih</span></div><div class='item' style='border:0;padding:2px 0'>${box('ram.sh.'+n,R.sh[n])}<span class='muted'>Suhoor</span></div><div class='item' style='border:0;padding:2px 0'>${box('ram.ft.'+n,R.ft[n])}<span class='muted'>Iftar</span></div><div class='row' style='gap:6px;margin:6px 0'><span class='muted'>Wasser (Gläser)</span><button class='chip' style='padding:2px 10px' data-act='wat' data-n='${n}' data-v='-1' aria-label='Weniger Wasser'>−</button><b>${R.w[n]||0}</b><button class='chip' style='padding:2px 10px' data-act='wat' data-n='${n}' data-v='1' aria-label='Mehr Wasser'>+</button></div><input data-p='ram.sd.${n}' value="${esc(R.sd[n])}" placeholder='Sadaqa / Gutes getan' aria-label='Sadaqa Tag ${n}'></div>`}).join('');
+  return`<div class='card' style='margin:0;padding:14px;${n===ti?'border-color:var(--gold)':''}'><div class='row' style='justify-content:space-between'><b style='font-weight:500'>Tag ${n}</b><span class='muted'>${x.toLocaleDateString(LC(),{day:'numeric',month:'numeric'})}</span></div><div class='row' style='margin:8px 0 6px;gap:6px'>${[['fast','Gefastet'],['period','Periode'],['other','Sonstiges']].map(([k,l])=>`<button class='chip ${v===k?'on':''}' style='padding:5px 10px;font-size:.8rem' data-act='rst' data-n='${n}' data-v='${k}'>${l}</button>`).join('')}</div><div class='item' style='border:0;padding:2px 0'>${box('ram.tw.'+n,R.tw[n])}<span class='muted'>Tarawih</span></div><div class='item' style='border:0;padding:2px 0'>${box('ram.sh.'+n,R.sh[n])}<span class='muted'>Suhoor</span></div><div class='item' style='border:0;padding:2px 0'>${box('ram.ft.'+n,R.ft[n])}<span class='muted'>Iftar</span></div><div class='row' style='gap:6px;margin:6px 0'><span class='muted'>Wasser (Gläser)</span><button class='chip' style='padding:2px 10px' data-act='wat' data-n='${n}' data-v='-1' aria-label='Weniger Wasser'>−</button><b>${R.w[n]||0}</b><button class='chip' style='padding:2px 10px' data-act='wat' data-n='${n}' data-v='1' aria-label='Mehr Wasser'>+</button></div><input data-p='ram.sd.${n}' value="${esc(R.sd[n])}" placeholder='Sadaqa / Gutes getan' aria-label='Sadaqa Tag ${n}'></div>`}).join('');
  const juz=[...Array(30)].map((_,i)=>`<button class='chip ${R.juz[i+1]?'on':''}' style='padding:6px 0;width:40px;text-align:center;display:inline-block' data-act='tog' data-p='ram.juz.${i+1}'>${i+1}</button>`).join('');
  return`<h1>Ramadan</h1><p class='sub'>${info}</p>
- <div class='card' style='border-color:var(--gold)'><span class='status'>Impuls für heute</span><div class='quote'>${esc(q[0])}</div><div class='muted'>${esc(q[1])}</div></div>
  <div class='card'><h3>Bilanz <small>${fast} Tage gefastet</small></h3><div class='two'><div class='muted'>Periode: <b>${per}</b> Tage<br>Sonstiges (krank, Reise): <b>${oth}</b> Tage</div><div><span class='status'>Nachzuholen</span><div class='big'>${left} Tage</div></div></div>
  <div class='row' style='margin-top:14px'><span class='muted'>Schon nachgeholt:</span><button class='chip' data-act='qada' data-v='-1' aria-label='Weniger'>−</button><b>${R.qada||0}</b><button class='chip' data-act='qada' data-v='1' aria-label='Mehr'>+</button></div>
  <label for='rs'>Beginn von Ramadan (je nach Mondsichtung kann er abweichen)</label><input id='rs' type='date' data-p='ram.start' data-re value='${esc(R.start)}'></div>
  <div class='card'><h3>Die 30 Tage</h3><div class='grid' style='gap:12px'>${cells}</div></div>
  <div class='card'><h3>Koran-Juz <small>${Object.values(R.juz).filter(Boolean).length} von 30</small></h3><div class='row' style='gap:6px'>${juz}</div></div>`},
-fitness(){const n=new Date();n.setDate(n.getDate()-((n.getDay()+6)%7)+fOff*7);const mk=dk(n);const ek=(()=>{const x=new Date(n);x.setDate(n.getDate()+6);return dk(x)})();const fd=k=>new Date(k+'T00:00').toLocaleDateString('de-DE',{day:'numeric',month:'numeric'});
+fitness(){const n=new Date();n.setDate(n.getDate()-((n.getDay()+6)%7)+fOff*7);const mk=dk(n);const ek=(()=>{const x=new Date(n);x.setDate(n.getDate()+6);return dk(x)})();const fd=k=>new Date(k+'T00:00').toLocaleDateString(LC(),{day:'numeric',month:'numeric'});
  const base=['Spaziergang','Laufen','Yoga','Krafttraining','Radfahren','Schwimmen'];const cnt={};S.fit.forEach(f=>{const k=(f.t||'').trim().toLowerCase();if(!k)return;const c=cnt[k]||(cnt[k]={n:0,t:''});c.n++;c.t=f.t.trim()});
  const quick=[...base,...Object.entries(cnt).filter(([k,v])=>v.n>=2&&!base.some(b=>b.toLowerCase()===k)).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([k,v])=>v.t)];
  const wk=S.fit.filter(f=>f.d>=mk&&f.d<=ek);const mins=wk.reduce((a,f)=>a+(+f.min||0),0);
- const dots=[...Array(7)].map((_,i)=>{const x=new Date(n);x.setDate(n.getDate()+i);const k=dk(x);const m=S.fit.filter(f=>f.d===k).reduce((a,f)=>a+(+f.min||0),0);return`<span>${x.toLocaleDateString('de-DE',{weekday:'short'})}<em style='${m?'background:rgba(242,191,205,.12);border-color:var(--pink)':''}'>${m||'·'}</em></span>`}).join('');
- const list=S.fit.map((f,i)=>({f,i})).filter(o=>o.f.d>=mk&&o.f.d<=ek).sort((a,b)=>b.f.d.localeCompare(a.f.d)).map(({f,i})=>`<div class='item'><span class='t'><b style='font-weight:500'>${esc(f.t)}</b> <span class='muted'>${f.min?f.min+' Min':''}${f.int?' · '+esc(f.int):''}</span>${f.note?`<br><span class='muted'>${esc(f.note)}</span>`:''}</span><span class='status'>${new Date(f.d+'T00:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})}</span><button class='x' data-act='del' data-a='fit' data-i='${i}' aria-label='Löschen'>×</button></div>`).join('')||`<p class='muted'>Keine Einheiten in dieser Woche.</p>`;
+ const dots=[...Array(7)].map((_,i)=>{const x=new Date(n);x.setDate(n.getDate()+i);const k=dk(x);const m=S.fit.filter(f=>f.d===k).reduce((a,f)=>a+(+f.min||0),0);return`<span>${x.toLocaleDateString(LC(),{weekday:'short'})}<em style='${m?'background:rgba(242,191,205,.12);border-color:var(--pink)':''}'>${m||'·'}</em></span>`}).join('');
+ const list=S.fit.map((f,i)=>({f,i})).filter(o=>o.f.d>=mk&&o.f.d<=ek).sort((a,b)=>b.f.d.localeCompare(a.f.d)).map(({f,i})=>`<div class='item'><span class='t'><b style='font-weight:500'>${esc(f.t)}</b> <span class='muted'>${f.min?f.min+' Min':''}${f.int?' · '+esc(f.int):''}</span>${f.note?`<br><span class='muted'>${esc(f.note)}</span>`:''}</span><span class='status'>${new Date(f.d+'T00:00').toLocaleDateString(LC(),{weekday:'short',day:'numeric',month:'numeric'})}</span><button class='x' data-act='del' data-a='fit' data-i='${i}' aria-label='Löschen'>×</button></div>`).join('')||`<p class='muted'>Keine Einheiten in dieser Woche.</p>`;
  return`<h1>Fitness</h1><p class='sub'>${fOff===0?'Diese Woche':'Woche'}: ${wk.length} ${wk.length===1?'Einheit':'Einheiten'}, ${mins} Minuten.</p>
  <div class='row' style='margin-bottom:18px'><button class='chip' data-act='fshift' data-v='-1' aria-label='Vorherige Woche'>‹</button><span class='muted'>${fd(mk)} – ${fd(ek)}${fOff===0?' · diese Woche':''}</span><button class='chip' data-act='fshift' data-v='1' aria-label='Nächste Woche' ${fOff>=0?'disabled':''}>›</button></div>
  <div class='card'><h3>Minuten pro Tag <small>diese Woche</small></h3><div class='dots'>${dots}</div></div>
  <div class='card'><h3>Einheit eintragen</h3><div class='row' style='margin-bottom:6px'>${quick.map(a=>`<button class='chip' data-act='qfit' data-v='${esc(a).replace(/'/g,'&#39;')}'>${esc(a)}</button>`).join('')}</div>
  <label for='fa'>Was hast du gemacht?</label><input id='fa' placeholder='z. B. Pilates'>
- <div class='two'><div><label for='fm'>Dauer in Minuten</label><input id='fm' type='number' min='0' placeholder='30'></div><div><label for='fi'>Intensität</label><select id='fi'><option>leicht</option><option selected>mittel</option><option>intensiv</option></select></div></div>
+ <div class='two'><div><label for='fm'>Dauer in Minuten</label><input id='fm' type='number' min='0' placeholder='30'></div><div><label for='fi'>Intensität</label><select id='fi'><option value='leicht'>leicht</option><option value='mittel' selected>mittel</option><option value='intensiv'>intensiv</option></select></div></div>
  <div class='two'><div><label for='fd'>Datum</label><input id='fd' type='date' value='${fOff===0?T:mk}'></div><div><label for='fn'>Notiz</label><input id='fn' placeholder='Wie hat es sich angefühlt?'></div></div>
  <div class='row' style='margin-top:14px'><button class='btn' data-act='addfit'>Eintragen</button></div></div>
  <div class='card'><h3>Einheiten dieser Woche</h3>${list}</div>`},
@@ -260,13 +500,20 @@ function render(){
  if(!S.fit)S.fit=[];
  if(!S.ram)S.ram={start:'2027-02-08',st:{},tw:{},juz:{},qada:0};
  ['sh','ft','w','sd'].forEach(k=>{if(!S.ram[k])S.ram[k]={}});
- $('#nav').innerHTML='<div class="logo">Stiller Planer</div>'+TABS.map(([k,i,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}" ${tab===k?'aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</button>`).join('');
+ if(tab==='start')cur=T;
+ $('#nav').innerHTML='<div class="logo"><span>Stiller Planer</span><button class="navtog" data-act="navtog" aria-label="Tabs einklappen">‹</button></div>'+TABS.map(([k,i,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}" ${tab===k?'aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</button>`).join('');
  $('#main').innerHTML=views[tab]();
+ document.documentElement.lang=L;
+ document.body.classList.toggle('navhide',!!S.navHide);
+ $('#navopen').setAttribute('aria-label',tx('Tabs ausklappen'));
+ $('#lang').innerHTML=['de','en','fr'].map(x=>`<button class="${L===x?'on':''}" data-act="lang" data-v="${x}" aria-pressed="${L===x}">${x.toUpperCase()}</button>`).join('');
+ applyLang($('#nav'));applyLang($('#main'));
+ try{const on=document.querySelector('nav .on');on&&on.scrollIntoView({inline:'center',block:'nearest'})}catch(x){}
  if(tab==='daten')$('#json').value=JSON.stringify(S,null,2);
 }
 function arm(btn,label,fn){if(btn.dataset.armed){clearTimeout(btn._t);delete btn.dataset.armed;fn();return}
- btn.dataset.armed=1;const o=btn.textContent;btn.textContent=label;btn._t=setTimeout(()=>{btn.textContent=o;delete btn.dataset.armed},3500)}
-function doImport(txt){try{const o=JSON.parse(txt);if(!o||!o.week||!o.books||!o.days)throw 0;S=o;save();render();toast('Daten importiert')}catch(e){toast('Das sieht nicht nach einem gültigen Backup aus')}}
+ btn.dataset.armed=1;const o=btn.textContent;btn.textContent=tx(label);btn._t=setTimeout(()=>{btn.textContent=o;delete btn.dataset.armed},3500)}
+function doImport(txt){try{const o=JSON.parse(txt);if(!o||!o.week||!o.books||!o.days)throw 0;S=o;if(S.lang)L=S.lang;else S.lang=L;save();render();toast('Daten importiert')}catch(e){toast('Das sieht nicht nach einem gültigen Backup aus')}}
 
 document.addEventListener('click',e=>{
  const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;render();window.scrollTo(0,0);return}
@@ -279,6 +526,8 @@ document.addEventListener('click',e=>{
  else if(a==='rmdua'){S.duaList=S.duaList.filter(u=>u.id!==b.dataset.id);save();render()}
  else if(a==='addtask'){const k=b.dataset.k,i=document.querySelector(`[data-newtask="${k}"]`),v=i.value.trim();if(!v)return;(S.week[k]=S.week[k]||[]).push({t:v,done:false,star:false});save();render()}
  else if(a==='addbook'){const t=$('#bt').value.trim();if(!t){toast('Bitte gib einen Titel ein');return}S.books.unshift({t,a:$('#ba').value.trim(),page:0,total:+$('#btot').value||0,status:'Merkliste',note:''});save();render();toast('Buch gespeichert')}
+ else if(a==='navtog'){S.navHide=!S.navHide;document.body.classList.toggle('navhide',S.navHide);save()}
+ else if(a==='lang'){L=b.dataset.v;S.lang=L;save();render()}
  else if(a==='dshift'){const x=new Date(cur+'T00:00');x.setDate(x.getDate()+(+b.dataset.v));const k=dk(x);if(k<=T){cur=k;render()}}
  else if(a==='fshift'){fOff=Math.min(0,fOff+(+b.dataset.v));render()}
  else if(a==='dtoday'){cur=T;render()}
@@ -289,7 +538,7 @@ document.addEventListener('click',e=>{
  else if(a==='rst'){const R=S.ram,n=b.dataset.n,v=b.dataset.v;R.st[n]=R.st[n]===v?'':v;save();render()}
  else if(a==='wat'){const R=S.ram,n=b.dataset.n;R.w[n]=Math.max(0,(R.w[n]||0)+(+b.dataset.v));save();render()}
  else if(a==='qada'){S.ram.qada=Math.max(0,(S.ram.qada||0)+(+b.dataset.v));save();render()}
- else if(a==='qfit'){$('#fa').value=b.dataset.v;$('#fm').focus()}
+ else if(a==='qfit'){$('#fa').value=b.textContent;$('#fm').focus()}
  else if(a==='addfit'){const t=$('#fa').value.trim();if(!t){toast('Bitte gib an, was du gemacht hast');return}S.fit.push({d:$('#fd').value||T,t,min:+$('#fm').value||0,int:$('#fi').value,note:$('#fn').value.trim()});save();render();toast('Einheit eingetragen')}
  else if(a==='setname'){S.name=$('#nm').value.trim();save();render();toast(S.name?'Name gespeichert':'Name entfernt')}
  else if(a==='reset')arm(b,'Wirklich zurücksetzen?',()=>{S.days[cur]=emptyDay();save();render();toast('Tag zurückgesetzt')});
@@ -300,12 +549,12 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.p)return;
  const v='num' in t.dataset?(+t.value||0):t.value;set(t.dataset.p,v);
- if('live' in t.dataset){const m=t.dataset.p.match(/books\.(\d+)/);const b=S.books[+m[1]];const c=t.closest('.card');c.querySelector('.bar i').style.width=prog(b.page,b.total)+'%';c.querySelector('.bar+.muted').textContent=prog(b.page,b.total)+' % gelesen'}});
+ if('live' in t.dataset){const m=t.dataset.p.match(/books\.(\d+)/);const b=S.books[+m[1]];const c=t.closest('.card');c.querySelector('.bar i').style.width=prog(b.page,b.total)+'%';c.querySelector('.bar+.muted').textContent=tx(prog(b.page,b.total)+' % gelesen')}});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='file'&&t.files[0]){const r=new FileReader();r.onload=()=>doImport(r.result);r.readAsText(t.files[0]);return}
  if(t.dataset.re!==undefined){set(t.dataset.p,t.value);render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.getAttribute('role')==='button')e.target.click();if(e.key==='Enter'&&e.target.dataset.enter){const b=e.target.parentElement.querySelector('[data-act]');b&&b.click()}});
-(function(){const el=$('#intro');$('#ih').textContent="As-salamu ʿalaykum" +(S.name?', '+S.name:'');let done=false;const close=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),900)};el.addEventListener('click',close);setTimeout(close,5000)})();
+(function(){const el=$('#intro');applyLang(el);$('#ih').textContent="As-salamu 'alaykum" +(S.name?', '+S.name:'');let done=false;const close=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),900)};el.addEventListener('click',close);setTimeout(close,5000)})();
 render();
 </script>
 </body>
