@@ -305,7 +305,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='file'&&t.files[0]){const r=new FileReader();r.onload=()=>doImport(r.result);r.readAsText(t.files[0]);return}
  if(t.dataset.re!==undefined){set(t.dataset.p,t.value);render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.getAttribute('role')==='button')e.target.click();if(e.key==='Enter'&&e.target.dataset.enter){const b=e.target.parentElement.querySelector('[data-act]');b&&b.click()}});
-(function(){const el=$('#intro');$('#ih').textContent=hello()+(S.name?', '+S.name:'');let done=false;const close=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),900)};el.addEventListener('click',close);setTimeout(close,5000)})();
+(function(){const el=$('#intro');$('#ih').textContent="As-salamu ʿalaykum" +(S.name?', '+S.name:'');let done=false;const close=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),900)};el.addEventListener('click',close);setTimeout(close,5000)})();
 render();
 </script>
 </body>
