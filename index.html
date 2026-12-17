@@ -9,13 +9,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#16131a;--bg2:#1d1922;--card:#221d28;--line:#352e3c;--txt:#eadfce;--mut:#9c93a3;--pink:#f2bfcd;--gold:#d6aa63;--beige:#e8dcc8;--card-bg:rgba(34,29,40,.88);--shadow:0 8px 24px rgba(0,0,0,.25);--ph:#6f6678;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body.light{--bg:#f8f3ec;--bg2:#efe7dc;--card:#fffcf7;--line:#e2d7c8;--txt:#251f29;--mut:#6e6573;--pink:#c96c87;--gold:#b8863b;--beige:#251f29;--card-bg:rgba(255,252,247,.78);--shadow:0 8px 24px rgba(37,31,41,.06);--ph:#978d9c;color-scheme:light}
+:root{--bg:#16131a;--bg2:#1d1922;--card:#221d28;--line:#352e3c;--txt:#eadfce;--mut:#9c93a3;--pink:#f2bfcd;--gold:#d6aa63;--beige:#e8dcc8;--card-bg:rgba(34,29,40,.88);--shadow:0 8px 24px rgba(0,0,0,.25);--ph:#6f6678;--bg-c1:rgba(242,191,205,.11);--bg-c2:rgba(214,170,99,.10);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.light{--bg:#f8f3ec;--bg2:#efe7dc;--card:#fffcf7;--line:#e2d7c8;--txt:#251f29;--mut:#6e6573;--pink:#c96c87;--gold:#b8863b;--beige:#251f29;--card-bg:rgba(255,252,247,.78);--shadow:0 8px 24px rgba(37,31,41,.06);--ph:#978d9c;--bg-c1:rgba(242,175,198,.34);--bg-c2:rgba(225,232,248,.65);color-scheme:light}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--txt);font:400 15px/1.55 'DM Sans',system-ui,sans-serif;transition:background-color .25s ease,color .25s ease}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(600px 420px at 92% 0%,rgba(242,191,205,.11),transparent 70%),radial-gradient(720px 520px at 0% 100%,rgba(214,170,99,.10),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='rgb(214,170,99)' stroke-width='1.2' opacity='.4'%3E%3Cpath d='M1060 70A60 60 0 1 0 1100 170A48 48 0 1 1 1060 70Z'/%3E%3Cpath d='M760 800Q980 540 1200 620' stroke-dasharray='3 7'/%3E%3Cg transform='translate(130 690)'%3E%3Ccircle r='12'/%3E%3Ccircle r='58' stroke-dasharray='2 6'/%3E%3Cg%3E%3Cellipse cy='-32' rx='9' ry='22'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(45)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(90)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(135)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(180)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(225)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(270)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(315)'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(1090 120) scale(.0)'/%3E%3C/g%3E%3Cg fill='rgb(242,191,205)' opacity='.45'%3E%3Cpath transform='translate(900 210)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(1150 330) scale(.7)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(330 120) scale(.8)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(520 610) scale(1.1)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(60 300) scale(.6)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Ccircle cx='980' cy='90' r='2'/%3E%3Ccircle cx='700' cy='60' r='1.6'/%3E%3Ccircle cx='220' cy='420' r='2'/%3E%3Ccircle cx='1040' cy='560' r='2'/%3E%3Ccircle cx='420' cy='740' r='1.6'/%3E%3Ccircle cx='600' cy='300' r='1.4'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
-body.light::before{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.95));background:radial-gradient(640px 440px at 92% 0%,rgba(242,175,198,.34),transparent 70%),radial-gradient(720px 520px at 0% 100%,rgba(225,232,248,.65),transparent 72%),radial-gradient(480px 340px at 50% 45%,rgba(255,255,255,.55),transparent 75%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='roseGlow' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='rgb(235,155,182)' stop-opacity='.85'/%3E%3Cstop offset='100%25' stop-color='rgb(255,255,255)' stop-opacity='.95'/%3E%3C/linearGradient%3E%3ClinearGradient id='silverShine' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='rgb(255,255,255)' stop-opacity='.98'/%3E%3Cstop offset='100%25' stop-color='rgb(218,224,238)' stop-opacity='.85'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23roseGlow)' stroke-width='1.6'%3E%3Cpath d='M1060 70A60 60 0 1 0 1100 170A48 48 0 1 1 1060 70Z'/%3E%3Cpath d='M760 800Q980 540 1200 620' stroke-dasharray='3 7'/%3E%3Cg transform='translate(130 690)'%3E%3Ccircle r='12'/%3E%3Ccircle r='58' stroke-dasharray='2 6'/%3E%3Cg%3E%3Cellipse cy='-32' rx='9' ry='22'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(45)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(90)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(135)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(180)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(225)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(270)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(315)'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='url(%23silverShine)' stroke='rgba(235,155,182,.55)' stroke-width='.9'%3E%3Cpath transform='translate(900 210)' d='M0-13Q0 0 13 0Q0 0 0 13Q0 0-13 0Q0 0 0-13Z'/%3E%3Cpath transform='translate(1150 330) scale(.75)' d='M0-13Q0 0 13 0Q0 0 0 13Q0 0-13 0Q0 0 0-13Z'/%3E%3Cpath transform='translate(330 120) scale(.85)' d='M0-13Q0 0 13 0Q0 0 0 13Q0 0-13 0Q0 0 0-13Z'/%3E%3Cpath transform='translate(520 610) scale(1.15)' d='M0-13Q0 0 13 0Q0 0 0 13Q0 0-13 0Q0 0 0-13Z'/%3E%3Cpath transform='translate(60 300) scale(.65)' d='M0-13Q0 0 13 0Q0 0 0 13Q0 0-13 0Q0 0 0-13Z'/%3E%3Ccircle cx='980' cy='90' r='2.5'/%3E%3Ccircle cx='700' cy='60' r='2.1'/%3E%3Ccircle cx='220' cy='420' r='2.5'/%3E%3Ccircle cx='1040' cy='560' r='2.5'/%3E%3Ccircle cx='420' cy='740' r='2.1'/%3E%3Ccircle cx='600' cy='300' r='1.9'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(600px 420px at 92% 0%,var(--bg-c1),transparent 70%),radial-gradient(720px 520px at 0% 100%,var(--bg-c2),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='rgb(214,170,99)' stroke-width='1.2' opacity='.4'%3E%3Cpath d='M1060 70A60 60 0 1 0 1100 170A48 48 0 1 1 1060 70Z'/%3E%3Cpath d='M760 800Q980 540 1200 620' stroke-dasharray='3 7'/%3E%3Cg transform='translate(130 690)'%3E%3Ccircle r='12'/%3E%3Ccircle r='58' stroke-dasharray='2 6'/%3E%3Cg%3E%3Cellipse cy='-32' rx='9' ry='22'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(45)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(90)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(135)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(180)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(225)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(270)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(315)'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(1090 120) scale(.0)'/%3E%3C/g%3E%3Cg fill='rgb(242,191,205)' opacity='.45'%3E%3Cpath transform='translate(900 210)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(1150 330) scale(.7)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(330 120) scale(.8)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(520 610) scale(1.1)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Cpath transform='translate(60 300) scale(.6)' d='M0-12Q0 0 12 0Q0 0 0 12Q0 0-12 0Q0 0 0-12Z'/%3E%3Ccircle cx='980' cy='90' r='2'/%3E%3Ccircle cx='700' cy='60' r='1.6'/%3E%3Ccircle cx='220' cy='420' r='2'/%3E%3Ccircle cx='1040' cy='560' r='2'/%3E%3Ccircle cx='420' cy='740' r='1.6'/%3E%3Ccircle cx='600' cy='300' r='1.4'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+body.light::before{opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.95));background:radial-gradient(640px 440px at 92% 0%,var(--bg-c1),transparent 70%),radial-gradient(720px 520px at 0% 100%,var(--bg-c2),transparent 72%),radial-gradient(480px 340px at 50% 45%,rgba(255,255,255,.55),transparent 75%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='roseGlow' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='rgb(235,155,182)' stop-opacity='.85'/%3E%3Cstop offset='100%25' stop-color='rgb(255,255,255)' stop-opacity='.95'/%3E%3C/linearGradient%3E%3ClinearGradient id='silverShine' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='rgb(255,255,255)' stop-opacity='.98'/%3E%3Cstop offset='100%25' stop-color='rgb(218,224,238)' stop-opacity='.85'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23roseGlow)' stroke-width='1.6'%3E%3Cpath d='M1060 70A60 60 0 1 0 1100 170A48 48 0 1 1 1060 70Z'/%3E%3Cpath d='M760 800Q980 540 1200 620' stroke-dasharray='3 7'/%3E%3Cg transform='translate(130 690)'%3E%3Ccircle r='12'/%3E%3Ccircle r='58' stroke-dasharray='2 6'/%3E%3Cg%3E%3Cellipse cy='-32' rx='9' ry='22'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(45)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(90)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(135)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(180)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(225)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(270)'/%3E%3Cellipse cy='-32' rx='9' ry='22' transform='rotate(315)'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg fill='url(%23silverShine)' stroke='rgba(235,155,182,.55)' stroke-width='.9'%3E%3Cpath transform='translate(900 210)' d='M0-13Q0 0 13 0Q0 0 0 13Q0 0-13 0Q0 0 0-13Z'/%3E%3Cpath transform='translate(1150 330) scale(.75)' d='M0-13Q0 0 13 0Q0 0 0 13Q0 0-13 0Q0 0 0-13Z'/%3E%3Cpath transform='translate(330 120) scale(.85)' d='M0-13Q0 0 13 0Q0 0 0 13Q0 0-13 0Q0 0 0-13Z'/%3E%3Cpath transform='translate(520 610) scale(1.15)' d='M0-13Q0 0 13 0Q0 0 0 13Q0 0-13 0Q0 0 0-13Z'/%3E%3Cpath transform='translate(60 300) scale(.65)' d='M0-13Q0 0 13 0Q0 0 0 13Q0 0-13 0Q0 0 0-13Z'/%3E%3Ccircle cx='980' cy='90' r='2.5'/%3E%3Ccircle cx='700' cy='60' r='2.1'/%3E%3Ccircle cx='220' cy='420' r='2.5'/%3E%3Ccircle cx='1040' cy='560' r='2.5'/%3E%3Ccircle cx='420' cy='740' r='2.1'/%3E%3Ccircle cx='600' cy='300' r='1.9'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;letter-spacing:.01em}
 h1{font-size:2.3rem;line-height:1.1}h2{font-size:1.5rem}h3{font-size:1.15rem}
 .app{display:flex;min-height:100vh;position:relative;z-index:1}
@@ -38,6 +38,7 @@ main{flex:1;max-width:920px;padding:56px 32px 80px;margin:0 auto;width:100%}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.prayers.exempt{opacity:.65}
 .chk{all:unset;cursor:pointer;text-align:center;padding:14px 4px;border:1px solid var(--line);border-radius:12px;color:var(--mut);transition:.2s}
 .chk b{display:block;font-weight:500;color:var(--txt)}
 .chk.on{background:rgba(242,191,205,.15);border-color:var(--pink);color:var(--pink)}
@@ -51,6 +52,7 @@ main{flex:1;max-width:920px;padding:56px 32px 80px;margin:0 auto;width:100%}
 .x{all:unset;cursor:pointer;color:var(--mut);padding:2px 6px;border-radius:6px}.x:hover{color:var(--pink)}
 .star{all:unset;cursor:pointer;color:var(--line);font-size:16px}.star.on{color:var(--gold)}
 input,textarea,select{width:100%;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+input[type="color"]{width:48px;height:38px;padding:3px;border-radius:8px;cursor:pointer}
 textarea{min-height:80px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 ::placeholder{color:var(--ph)}
@@ -75,8 +77,8 @@ label{display:block;color:var(--mut);font-size:.85rem;margin:12px 0 5px}
 .chip[disabled]{opacity:.35;cursor:default}
 .big{font:600 2rem/1.1 'Cormorant Garamond',Georgia,serif;color:var(--pink)}
 .quote{font:italic 500 1.4rem/1.45 'Cormorant Garamond',Georgia,serif;color:var(--gold);margin:8px 0 10px}
-#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;background:radial-gradient(520px 360px at 85% 8%,rgba(242,191,205,.14),transparent 70%),radial-gradient(600px 420px at 8% 95%,rgba(214,170,99,.13),transparent 70%),var(--bg);transition:opacity .8s}
-body.light #intro{background:radial-gradient(560px 380px at 85% 8%,rgba(242,175,198,.34),transparent 70%),radial-gradient(640px 440px at 8% 95%,rgba(225,232,248,.65),transparent 72%),var(--bg)}
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;background:radial-gradient(520px 360px at 85% 8%,var(--bg-c1),transparent 70%),radial-gradient(600px 420px at 8% 95%,var(--bg-c2),transparent 70%),var(--bg);transition:opacity .8s}
+body.light #intro{background:radial-gradient(560px 380px at 85% 8%,var(--bg-c1),transparent 70%),radial-gradient(640px 440px at 8% 95%,var(--bg-c2),transparent 72%),var(--bg)}
 #intro.out{opacity:0;pointer-events:none}
 .ib>*{opacity:0;transform:translateY(10px);animation:rise .9s ease forwards}
 .ib>*:nth-child(2){animation-delay:.35s}.ib>*:nth-child(3){animation-delay:.8s}.ib>*:nth-child(4){animation-delay:1.2s}.ib>*:nth-child(5){animation-delay:1.7s}
@@ -150,6 +152,13 @@ const MOODS=['ruhig','dankbar','fokussiert','müde','gestresst'];
 const MC={ruhig:'#8fb8a8',dankbar:'#d6aa63',fokussiert:'#9db4e0',müde:'#9a8fa8',gestresst:'#e08f8f'};
 const ST=['Lese ich gerade','Gelesen','Merkliste'];
 const TABS=[['start','⌂','Start'],['deen','☾','Deen'],['woche','▤','Woche'],['buecher','❦','Bücher'],['checkin','☼','Check-in'],['dhikr','✦','Dhikr'],['ramadan','☪','Ramadan'],['fitness','♡','Fitness'],['daten','⇅','Daten']];
+const BG_PRESETS=[
+  {id:'default',label:'Standard',c1:'',c2:''},
+  {id:'rose',label:'Abend-Rosé',c1:'#f2bfcd',c2:'#d6aa63'},
+  {id:'night',label:'Nachtblau',c1:'#8ba6d9',c2:'#b69ad6'},
+  {id:'sage',label:'Salbei',c1:'#8fb8a8',c2:'#d8c39e'},
+  {id:'warm',label:'Sand & Nude',c1:'#e3b29c',c2:'#cbb89d'}
+];
 let tab='start',filter='Alle',cur=T,wmode='plan',wOff=0,fOff=0,mOff=0;
 const RQ=[
 ['Wer im Ramadan aus Glauben und in der Hoffnung auf Lohn fastet, dem werden seine früheren Sünden vergeben.','Hadith, Bukhari und Muslim'],
@@ -188,7 +197,7 @@ const fmtDay=k=>new Date(k+'T00:00').toLocaleDateString(LC(),{weekday:'long',day
 const dnav=()=>`<div class='row' style='margin-bottom:18px'><button class='chip' data-act='dshift' data-v='-1' aria-label='Vorheriger Tag'>‹</button><span class='muted'>${fmtDay(cur)}${cur===T?' · heute':''}</span><button class='chip' data-act='dshift' data-v='1' aria-label='Nächster Tag' ${cur>=T?'disabled':''}>›</button>${cur!==T?`<button class='chip on' data-act='dtoday'>Heute</button>`:''}</div>`;
 const wtog=()=>`<div class='row' style='margin-bottom:18px'><button class='chip ${wmode==='plan'?'on':''}' data-act='wmode' data-v='plan'>Planer</button><button class='chip ${wmode==='rev'?'on':''}' data-act='wmode' data-v='rev'>Rückblick</button><button class='chip ${wmode==='mon'?'on':''}' data-act='wmode' data-v='mon'>Monat</button></div>`;
 
-const emptyDay=()=>({prayers:{},sunnah:'',quran:{where:'',pages:'',note:''},duas:{},myDua:'',mood:'',energy:0,reflection:''});
+const emptyDay=()=>({prayers:{},period:false,sunnah:'',quran:{where:'',pages:'',note:''},duas:{},myDua:'',mood:'',energy:0,reflection:''});
 function seed(){
   const w={};WD.forEach(([k])=>w[k]=[]);
   w.mon=[{t:'Wochenziele festlegen',done:true,star:true},{t:'Einkauf planen',done:false,star:false}];
@@ -416,7 +425,18 @@ Heute gesamt|Total today|Total aujourd’hui
 Eine Minute für dich,|A minute for you,|Une minute pour toi,
 Heller Modus|Light mode|Mode clair
 Dunkler Modus|Dark mode|Mode sombre
-Dhikr hinzugefügt|Dhikr added|Dhikr ajouté`.split('\n').forEach(l=>{const p=l.split('|');if(p.length>2)D[p[0]]=[p[1],p[2]]});
+Dhikr hinzugefügt|Dhikr added|Dhikr ajouté
+Periode heute|Period today|Règles aujourd’hui
+Hintergrund|Background|Arrière-plan
+Wähle eine Stimmung oder mische zwei eigene Farben für den Hintergrund.|Choose a mood or mix two custom colors for the background.|Choisis une ambiance ou mélange deux couleurs pour l’arrière-plan.
+Abend-Rosé|Evening Rose|Rose du soir
+Nachtblau|Night Blue|Bleu nuit
+Salbei|Sage|Sauge
+Sand & Nude|Sand & Nude|Sable & nude
+Standard|Default|Par défaut
+Farbe 1|Color 1|Couleur 1
+Farbe 2|Color 2|Couleur 2
+Hintergrund gespeichert|Background saved|Arrière-plan enregistré`.split('\n').forEach(l=>{const p=l.split('|');if(p.length>2)D[p[0]]=[p[1],p[2]]});
 const w=k=>{const v=D[k];return v?v[L==='en'?0:1]:k};
 const en=()=>L==='en';
 const RULES=[
@@ -463,8 +483,28 @@ const dateStr=()=>new Date().toLocaleDateString(LC(),{weekday:'long',day:'numeri
 const timeStr=()=>new Date().toLocaleTimeString(LC(),{hour:'2-digit',minute:'2-digit'});
 setInterval(()=>{document.querySelectorAll('.clock').forEach(e=>e.textContent=timeStr());document.querySelectorAll('.greet').forEach(e=>e.textContent=hello()+(S.name?', '+S.name:''))},15000);
 
+function hexRgba(hex,a){const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||'');if(!m)return'';return`rgba(${parseInt(m[1],16)},${parseInt(m[2],16)},${parseInt(m[3],16)},${a})`}
+function applyBg(){
+ const B=S.bg||{};
+ const isL=TH==='light';
+ const def1=isL?'rgba(242,175,198,.34)':'rgba(242,191,205,.11)';
+ const def2=isL?'rgba(225,232,248,.65)':'rgba(214,170,99,.10)';
+ const c1=B.c1?hexRgba(B.c1,isL?.34:.22):def1;
+ const c2=B.c2?hexRgba(B.c2,isL?.36:.20):def2;
+ document.body.style.setProperty('--bg-c1',c1);
+ document.body.style.setProperty('--bg-c2',c2);
+}
+
+const prayerHeaderText=(d,np)=>d.period?'Periode':`${np} von 5 heute`;
+const prayerBtnSub=(d,k,doneLabel)=>d.period&&!d.prayers[k]?'Periode':(d.prayers[k]?doneLabel:'offen');
+const prayerBlock=(d,doneLabel='verrichtet')=>{
+ const np=PR.filter(([k])=>d.prayers[k]).length;
+ return`<h3>Gebete <span class='row' style='gap:8px'><button class='chip ${d.period?'on':''}' style='padding:3px 11px;font-size:.78rem' data-act='tog' data-p='day.period' aria-pressed='${!!d.period}'>Periode</button><small>${prayerHeaderText(d,np)}</small></span></h3>
+ <div class='prayers ${d.period?'exempt':''}'>${PR.map(([k,l])=>`<button class='chk ${d.prayers[k]?'on':''}' data-act='tog' data-p='day.prayers.${k}' aria-pressed='${!!d.prayers[k]}'><b>${l}</b>${prayerBtnSub(d,k,doneLabel)}</button>`).join('')}</div>`;
+};
+
 const views={
-start(){const d=day(),np=PR.filter(([k])=>d.prayers[k]).length,R=S.ram,ti=ramTi(),q=dailyQ();
+start(){const d=day(),R=S.ram,ti=ramTi(),q=dailyQ();
  const wi=(new Date().getDay()+6)%7,wk=WD[wi][0];
  const tasks=(S.week[wk]||[]).map((x,j)=>({x,j})).sort((a,b)=>(b.x.star?1:0)-(a.x.star?1:0)).slice(0,5);
  const v=R.st[ti]||'';
@@ -472,14 +512,13 @@ start(){const d=day(),np=PR.filter(([k])=>d.prayers[k]).length,R=S.ram,ti=ramTi(
  return`<h1 class='greet'>${hello()}${S.name?', '+esc(S.name):''}</h1><p class='sub'>${dateStr()}, <span class='clock'>${timeStr()}</span> Uhr${hijriLine(T)}</p>${S.name?'':`<div class='card'><label for='nm' style='margin-top:0'>Wie darf ich dich nennen?</label><div class='add'><input id='nm' placeholder='Dein Name' data-enter='setname'><button class='btn' data-act='setname'>Speichern</button></div></div>`}
  ${ram}
  <div class='card'><span class='status'>Impuls für heute</span><div class='quote'>${esc(q[0])}</div><div class='muted'>${esc(q[1])}</div></div>
- <div class='card'><h3>Gebete <small>${np} von 5 heute</small></h3><div class='prayers'>${PR.map(([k,l])=>`<button class='chk ${d.prayers[k]?'on':''}' data-act='tog' data-p='day.prayers.${k}' aria-pressed='${!!d.prayers[k]}'><b>${l}</b>${d.prayers[k]?'✓':'offen'}</button>`).join('')}</div></div>
+ <div class='card'>${prayerBlock(d,'✓')}</div>
  <div class='card'><h3>Aufgaben <small>${WD[wi][1]}</small></h3>${tasks.map(({x,j})=>`<div class='item'>${box(`week.${wk}.${j}.done`,x.done)}<span class='t ${x.done?'done':''}'>${esc(x.t)}</span>${x.star?`<span class='status'>★</span>`:''}</div>`).join('')||`<p class='muted'>Noch nichts geplant.</p>`}<div class='row' style='margin-top:10px'><button class='chip' data-tab='woche'>Wochenplaner öffnen</button></div></div>
  <div class='card'><h3>Wie fühlst du dich? <small><button class='chip' style='padding:3px 12px' data-tab='checkin'>Check-in</button></small></h3><div class='row'>${MOODS.map(m=>`<button class='chip ${d.mood===m?'on':''}' data-act='set' data-p='day.mood' data-v='${m}' aria-pressed='${d.mood===m}'>${m}</button>`).join('')}</div></div>`},
-deen(){const d=day(),n=PR.filter(([k])=>d.prayers[k]).length;
+deen(){const d=day();
  const duas=S.duaList.map(u=>`<div class="item">${box('day.duas.'+u.id,d.duas[u.id])}<span class="t ${d.duas[u.id]?'done':''}">${esc(u.t)}</span><button class="x" data-act="rmdua" data-id="${u.id}" aria-label="Dua entfernen">×</button></div>`).join('')||'<p class="muted">Noch keine Duas. Füge unten eine hinzu.</p>';
  return`<h1 class="greet">${hello()}${S.name?', '+esc(S.name):''}</h1><p class="sub">${dateStr()}, <span class="clock">${timeStr()}</span> Uhr${hijriLine(cur)}</p>
- ${dnav()}<div class="card"><h3>Gebete <small>${n} von 5 heute</small></h3>
- <div class="prayers">${PR.map(([k,l])=>`<button class="chk ${d.prayers[k]?'on':''}" data-act="tog" data-p="day.prayers.${k}" aria-pressed="${!!d.prayers[k]}"><b>${l}</b>${d.prayers[k]?'verrichtet':'offen'}</button>`).join('')}</div>
+ ${dnav()}<div class="card">${prayerBlock(d,'verrichtet')}
  <label for="sun">Sunnah / Nachholen</label><input id="sun" data-p="day.sunnah" value="${esc(d.sunnah)}" placeholder="z. B. Duha, Witr, Fajr nachgeholt"></div>
  <div class="card"><h3>Koran</h3><div class="two"><div><label for="qw">Sure / Juz</label><input id="qw" data-p="day.quran.where" value="${esc(d.quran.where)}" placeholder="z. B. Juz 3"></div><div><label for="qp">Seiten / Verse</label><input id="qp" data-p="day.quran.pages" value="${esc(d.quran.pages)}" placeholder="z. B. 2 Seiten"></div></div>
  <label for="qn">Reflexion</label><textarea id="qn" data-p="day.quran.note" placeholder="Was hat mich berührt?">${esc(d.quran.note)}</textarea></div>
@@ -511,9 +550,9 @@ month(){const n=new Date(),f=new Date(n.getFullYear(),n.getMonth()+mOff,1),dim=n
  let all5=0,sport=0,kor=0,chk=0;const mc={};
  const cells=[...Array(lead)].map(()=>`<div class='mc blank'></div>`);
  for(let i=1;i<=dim;i++){const k=dk(new Date(f.getFullYear(),f.getMonth(),i)),d=S.days[k],fut=k>T;
-  const p=d?PR.filter(([q])=>d.prayers[q]).length:0,sp=S.fit.some(z=>z.d===k),kq=!!(d&&(d.quran.where||d.quran.pages));
-  if(!fut){if(p===5)all5++;if(sp)sport++;if(kq)kor++;if(d&&d.mood){chk++;mc[d.mood]=(mc[d.mood]||0)+1}}
-  cells.push(`<div class='mc ${k===T?'today':''}' ${fut?`style='opacity:.45;cursor:default'`:`data-act='goday' data-v='${k}' tabindex='0' role='button'`}><div class='mr'><span class='dn'>${i}</span><span class='md' style='background:${d&&d.mood?(MC[d.mood]||'var(--line)'):'var(--line)'}'></span></div><div class='pb'><i style='width:${p*20}%'></i></div><div class='mi'>${sp?`<b class='f'></b>`:''}${kq?`<b class='q'></b>`:''}</div></div>`)}
+  const p=d?PR.filter(([q])=>d.prayers[q]).length:0,sp=S.fit.some(z=>z.d===k),kq=!!(d&&(d.quran.where||d.quran.pages)),per=!!(d&&d.period);
+  if(!fut){if(p===5||per)all5++;if(sp)sport++;if(kq)kor++;if(d&&d.mood){chk++;mc[d.mood]=(mc[d.mood]||0)+1}}
+  cells.push(`<div class='mc ${k===T?'today':''}' ${fut?`style='opacity:.45;cursor:default'`:`data-act='goday' data-v='${k}' tabindex='0' role='button'`}><div class='mr'><span class='dn'>${i}</span><span class='md' style='background:${d&&d.mood?(MC[d.mood]||'var(--line)'):'var(--line)'}'></span></div><div class='pb'><i style='width:${per?100:p*20}%;background:${per?'var(--pink)':'var(--gold)'}'></i></div><div class='mi'>${sp?`<b class='f'></b>`:''}${kq?`<b class='q'></b>`:''}</div></div>`)}
  const top=Object.entries(mc).sort((a,b)=>b[1]-a[1])[0];
  const wdh=[...Array(7)].map((_,i)=>`<div class='muted' style='text-align:center;font-size:.75rem'>${new Date(2024,0,1+i).toLocaleDateString(LC(),{weekday:'short'})}</div>`).join('');
  const row=(l,v)=>`<div class='item'><span class='t'>${l}</span><b style='font-weight:500;color:var(--gold)'>${v}</b></div>`;
@@ -542,7 +581,8 @@ review(){const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7)+wOff*7);con
  const f=x=>x.toLocaleDateString(LC(),{day:'numeric',month:'numeric'});
  const rows=[...Array(7)].map((_,i)=>{const x=new Date(m);x.setDate(m.getDate()+i);const k=dk(x),d=S.days[k],fut=k>T;
   const p=d?PR.filter(([q])=>d.prayers[q]).length:0,du=d?S.duaList.filter(u=>d.duas[u.id]).length:0,fm=S.fit.filter(z=>z.d===k).reduce((a,z)=>a+(+z.min||0),0);
-  return`<div class='card rv ${k===T?'today':''}' ${fut?'':`data-act='goday' data-v='${k}' tabindex='0' role='button'`} style='${fut?'opacity:.5;cursor:default;':''}'><h3>${WD[i][1]}<small>${f(x)}${k===T?' · heute':''}</small></h3><div class='muted'>Gebete ${p}/5 · Duas ${du}/${S.duaList.length}${d&&d.quran.where?' · '+esc(d.quran.where):''}${fm?' · Fitness '+fm+' Min':''}</div><div class='muted'>${d&&d.mood?esc(d.mood)+(d.energy?' · Energie '+d.energy+'/5':''):'kein Check-in'}</div>${d&&d.reflection?`<div class='muted' data-act='goref' data-v='${k}' tabindex='0' role='button' style='font-style:italic;margin-top:4px;text-decoration:underline dotted;text-underline-offset:3px'>„${esc(d.reflection.slice(0,90))}${d.reflection.length>90?'…':''}“</div>`:''}</div>`}).join('');
+  const pTxt=d&&d.period?'Periode':`Gebete ${p}/5`;
+  return`<div class='card rv ${k===T?'today':''}' ${fut?'':`data-act='goday' data-v='${k}' tabindex='0' role='button'`} style='${fut?'opacity:.5;cursor:default;':''}'><h3>${WD[i][1]}<small>${f(x)}${k===T?' · heute':''}</small></h3><div class='muted'>${pTxt} · Duas ${du}/${S.duaList.length}${d&&d.quran.where?' · '+esc(d.quran.where):''}${fm?' · Fitness '+fm+' Min':''}</div><div class='muted'>${d&&d.mood?esc(d.mood)+(d.energy?' · Energie '+d.energy+'/5':''):'kein Check-in'}</div>${d&&d.reflection?`<div class='muted' data-act='goref' data-v='${k}' tabindex='0' role='button' style='font-style:italic;margin-top:4px;text-decoration:underline dotted;text-underline-offset:3px'>„${esc(d.reflection.slice(0,90))}${d.reflection.length>90?'…':''}“</div>`:''}</div>`}).join('');
  return`<h1>Woche</h1><p class='sub'>Rückblick: tippe einen Tag an, um ihn zu öffnen und zu bearbeiten.</p>${wtog()}<div class='row' style='margin-bottom:18px'><button class='chip' data-act='wshift' data-v='-1' aria-label='Vorherige Woche'>‹</button><span class='muted'>${f(m)} – ${f(e)}${wOff===0?' · diese Woche':''}</span><button class='chip' data-act='wshift' data-v='1' aria-label='Nächste Woche' ${wOff>=0?'disabled':''}>›</button></div><div class='week'>${rows}</div>`},
 ramadan(){const R=S.ram;if(!R.start)R.start='2027-02-08';const st=R.st,cnt=v=>Object.values(st).filter(x=>x===v).length;
  const fast=cnt('fast'),per=cnt('period'),oth=cnt('other'),left=Math.max(0,per+oth-(R.qada||0));
@@ -572,7 +612,16 @@ fitness(){const n=new Date();n.setDate(n.getDate()-((n.getDay()+6)%7)+fOff*7);co
  <div class='two'><div><label for='fd'>Datum</label><input id='fd' type='date' value='${fOff===0?T:mk}'></div><div><label for='fn'>Notiz</label><input id='fn' placeholder='Wie hat es sich angefühlt?'></div></div>
  <div class='row' style='margin-top:14px'><button class='btn' data-act='addfit'>Eintragen</button></div></div>
  <div class='card'><h3>Einheiten dieser Woche</h3>${list}</div>`},
-daten(){return`<h1>Daten</h1><p class="sub">Alles bleibt in diesem Browser. Sichere es hier als JSON.</p>
+daten(){const B=S.bg||{};const curP=B.preset||'default';
+ const pChips=BG_PRESETS.map(p=>`<button class='chip ${curP===p.id?'on':''}' data-act='bgpreset' data-v='${p.id}'>${p.label}</button>`).join('');
+ return`<h1>Daten</h1><p class="sub">Alles bleibt in diesem Browser. Sichere es hier als JSON.</p>
+ <div class="card"><h3>Hintergrund</h3><p class="muted">Wähle eine Stimmung oder mische zwei eigene Farben für den Hintergrund.</p>
+ <div class="row">${pChips}</div>
+ <div class="row" style="margin-top:14px;gap:18px">
+  <label style="margin:0;display:inline-flex;align-items:center;gap:8px;cursor:pointer">Farbe 1 <input id="bgc1" type="color" value="${esc(B.c1||(TH==='light'?'#f2afc6':'#f2bfcd'))}"></label>
+  <label style="margin:0;display:inline-flex;align-items:center;gap:8px;cursor:pointer">Farbe 2 <input id="bgc2" type="color" value="${esc(B.c2||(TH==='light'?'#e1e8f8':'#d6aa63'))}"></label>
+  <button class="btn soft" data-act="bgreset">Standard</button>
+ </div></div>
  <div class="card"><h3>Sicherung</h3><p class="muted">Kopiere den Text und bewahre ihn sicher auf. Zum Wiederherstellen füge ihn ein oder wähle eine Datei.</p>
  <textarea id="json" style="min-height:160px" spellcheck="false"></textarea>
  <div class="row" style="margin-top:12px"><button class="btn" data-act="export">Exportieren</button><button class="btn soft" data-act="copy">Kopieren</button><button class="btn" data-act="import">Importieren</button><label class="btn soft" style="margin:0;cursor:pointer">Datei wählen<input type="file" id="file" accept=".json,application/json" hidden></label></div></div>
@@ -581,6 +630,7 @@ daten(){return`<h1>Daten</h1><p class="sub">Alles bleibt in diesem Browser. Sich
 };
 function applyTheme(){
  document.body.classList.toggle('light',TH==='light');
+ applyBg();
  const tb=$('#theme');
  if(tb){
   const isLight=TH==='light';
@@ -592,6 +642,7 @@ function applyTheme(){
 }
 function render(){
  if(!S.fit)S.fit=[];
+ if(!S.bg)S.bg={preset:'default',c1:'',c2:''};
  if(!S.dh)S.dh={name:'SubhanAllah',custom:[],target:33,count:0,rounds:0,days:{}};
  if(!Array.isArray(S.dh.custom))S.dh.custom=[];
  if(!S.dh.days)S.dh.days={};
@@ -634,6 +685,8 @@ document.addEventListener('click',e=>{
  else if(a==='dhreset')arm(b,'Wirklich zurücksetzen?',()=>{S.dh.count=0;S.dh.rounds=0;save();render()});
  else if(a==='navtog'){S.navHide=!S.navHide;document.body.classList.toggle('navhide',S.navHide);save()}
  else if(a==='theme'){TH=TH==='light'?'dark':'light';S.theme=TH;save();applyTheme()}
+ else if(a==='bgpreset'){const pr=BG_PRESETS.find(x=>x.id===b.dataset.v);if(pr){S.bg={preset:pr.id,c1:pr.c1,c2:pr.c2};save();applyBg();render();toast('Hintergrund gespeichert')}}
+ else if(a==='bgreset'){S.bg={preset:'default',c1:'',c2:''};save();applyBg();render();toast('Hintergrund gespeichert')}
  else if(a==='lang'){L=b.dataset.v;S.lang=L;save();render()}
  else if(a==='dshift'){const x=new Date(cur+'T00:00');x.setDate(x.getDate()+(+b.dataset.v));const k=dk(x);if(k<=T){cur=k;render()}}
  else if(a==='fshift'){fOff=Math.min(0,fOff+(+b.dataset.v));render()}
@@ -654,7 +707,15 @@ document.addEventListener('click',e=>{
  else if(a==='copy'){const t=$('#json');t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Kopiert'),()=>{document.execCommand('copy');toast('Kopiert')})}catch(x){try{document.execCommand('copy');toast('Kopiert')}catch(y){}}}
  else if(a==='import')doImport($('#json').value);
 });
-document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.p)return;
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='bgc1'||t.id==='bgc2'){
+  if(!S.bg)S.bg={};
+  S.bg.preset='custom';
+  S.bg.c1=$('#bgc1')?$('#bgc1').value:S.bg.c1;
+  S.bg.c2=$('#bgc2')?$('#bgc2').value:S.bg.c2;
+  save();applyBg();return;
+ }
+ if(!t.dataset.p)return;
  const v='num' in t.dataset?(+t.value||0):t.value;set(t.dataset.p,v);
  if('live' in t.dataset){const m=t.dataset.p.match(/books\.(\d+)/);const b=S.books[+m[1]];const c=t.closest('.card');c.querySelector('.bar i').style.width=prog(b.page,b.total)+'%';c.querySelector('.bar+.muted').textContent=tx(prog(b.page,b.total)+' % gelesen')}});
 document.addEventListener('change',e=>{const t=e.target;
